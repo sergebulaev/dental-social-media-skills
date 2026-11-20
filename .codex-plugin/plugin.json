@@ -1,0 +1,47 @@
+{
+  "name": "dental-social-media-skills",
+  "description": "3 skills for dentists and dental practices in Claude and Codex: a monthly social media content calendar, a post writer with a HIPAA consent, ADA Code (no painless, guaranteed or specialist claims) and FTC check, and the Benefits Countdown that drafts year-end dental benefits posts, Children's Dental Health Month and Dental Hygiene Month posts, plus review replies that never confirm a patient. Business memory, drafts in Publora, a date-driven autopilot.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sergebulaev/dental-social-media-skills",
+  "repository": "https://github.com/sergebulaev/dental-social-media-skills",
+  "keywords": [
+    "dental",
+    "dentist",
+    "dental-practice",
+    "dental-marketing",
+    "social-media",
+    "content-calendar",
+    "hipaa",
+    "ada-code",
+    "review-replies",
+    "claude-skills",
+    "codex-skills",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dental Social Media Skills",
+    "composerIcon": "./assets/icon.svg",
+    "shortDescription": "Benefits countdown posts and HIPAA-safe review replies for dental practices, with an ADA Code check and drafts in Publora.",
+    "longDescription": "3 skills for dentists and dental practices in Claude and Codex: a monthly social media content calendar, a post writer with a HIPAA consent, ADA Code (no painless, guaranteed or specialist claims) and FTC check, and the Benefits Countdown that drafts year-end dental benefits posts, Children's Dental Health Month and Dental Hygiene Month posts, plus review replies that never confirm a patient. Business memory, drafts in Publora, a date-driven autopilot.",
+    "developerName": "Serge Bulaev",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/sergebulaev/dental-social-media-skills",
+    "defaultPrompt": [
+      "Write the year-end benefits countdown post.",
+      "Plan my posts for next month.",
+      "Draft a HIPAA-safe reply to this Google review."
+    ],
+    "brandColor": "#0E7490"
+  }
+}

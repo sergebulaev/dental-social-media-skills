@@ -1,0 +1,20 @@
+{
+  "name": "dental-social-media-skills",
+  "interface": {
+    "displayName": "Dental Social Media Skills"
+  },
+  "plugins": [
+    {
+      "name": "dental-social-media-skills",
+      "source": {
+        "source": "local",
+        "path": "./.codex-marketplace/dental-social-media-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

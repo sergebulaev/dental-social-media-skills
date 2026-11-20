@@ -1,0 +1,22 @@
+{
+  "repo": "dental-social-media-skills",
+  "language": "en",
+  "mode": "llm",
+  "max_drafts_per_day": 2,
+  "cards": true,
+  "platforms": ["facebook-REPLACE_WITH_YOUR_CONNECTION_ID", "instagram-REPLACE_WITH_YOUR_CONNECTION_ID"],
+  "profile": {
+    "business_name": "Your practice name",
+    "owner_name": "Your name",
+    "phone": "(000) 000-0000",
+    "state": "WI",
+    "provider_statement": "Dr. Your Name, DDS, is a general dentist.",
+    "open_days": "Mon, Tue, Wed, Thu, Fri",
+    "closed_dates": "",
+    "benefits_deadline": "12-31",
+    "countdown_offsets": "45, 30, 14, 7",
+    "back_to_school": "08-15",
+    "handle": "",
+    "pixfaro_brand_kit": "no"
+  }
+}

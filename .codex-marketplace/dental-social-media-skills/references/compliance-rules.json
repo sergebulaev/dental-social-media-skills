@@ -1,0 +1,276 @@
+{
+  "checked": "2026-11-19",
+  "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text; (?-i:...) marks the few places where a capital letter matters (a person's name).",
+  "rules": [
+    {
+      "id": "HIPAA-PATIENT-ID",
+      "level": "block",
+      "title": "A patient is identified (name, @handle, story) without a recorded authorization",
+      "if_any": [
+        "@[\\w.]+[^\\n]{0,80}\\b(trust(ing|ed)? us|your (visit|appointment|treatment|procedure|smile|implants?|crowns?|veneers?|root canal|cleaning|filling|extraction|braces|aligners|surgery)|patient)",
+        "\\b(thank(s| you)|congrat\\w*|welcome|shout[- ]?out( to)?|big smile to)\\b[^.\\n]{0,25}@[\\w.]+",
+        "\\b(thank(s| you)|congrat\\w*|shout[- ]?out( to)?)\\s+(to\\s+)?(?-i:[A-Z][a-z]+)( (?-i:[A-Z][a-z.]+))?\\b[^.\\n]{0,40}\\b(trust(ing|ed)? us|for (choosing|visiting)|(on )?(finishing|completing|getting)|(your|her|his|their) (visit|appointment|treatment|procedure|smile|implants?|crowns?|veneers?|root canal|cleaning|filling|extraction|braces|aligners|surgery))",
+        "\\b(our|my|a) (sweet |brave |amazing |wonderful )?(patient|patients) (?-i:[A-Z][a-z]+)\\b",
+        "\\b(?!(?-i:Today|Tomorrow|Halloween|Valentine|Mother|Father|America|Children|Everyone|Nobody|Life|Year|Week|Month)\\b)(?-i:[A-Z][a-z]+)'s ((new|brand new|beautiful|finished) (smile|implants?|crowns?|veneers?|braces|aligners|teeth)|smile (makeover|transformation)|(root canal|treatment|braces|aligners|extraction|makeover|transformation|surgery|first visit|first cleaning))\\b",
+        "\\bpatient (of the (month|week)|spotlight|story|testimonial|transformation)\\b"
+      ],
+      "unless_any": [
+        "shared with (his|her|their|the patient's|the parent's|a parent's) written (permission|authorization)"
+      ],
+      "message": "Using a patient's name, handle, face, story or treatment in a post is a use of PHI for marketing and needs a signed HIPAA authorization. Look the person up in consent.md (yes, not expired, this network in scope). No entry: remove the person. With a valid entry, end the post with 'Shared with their written permission.' and the check passes.",
+      "source": "HIPAA Privacy Rule, 45 CFR 164.508(a)(3) (marketing) and 164.508(c) (valid authorization)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "HIPAA-TESTIMONIAL",
+      "level": "block",
+      "title": "A patient review or testimonial is quoted without a recorded authorization",
+      "if_any": [
+        "\\b(5|five)[- ]star review (from|by)\\b",
+        "\\b(a|one of our|our) (patient|patients)( (just|recently))? (said|says|wrote|writes|told us|shared|left us)\\b",
+        "\\bwhat (our|my) patients (are saying|say)\\b",
+        "\\breview of the (week|month)\\b",
+        "\"[^\"\\n]{15,}\"\\s*(-|~)\\s*(?-i:[A-Z][a-z]*\\.?)",
+        "\"[^\"\\n]{15,}\"\\s*,?\\s*(?-i:[A-Z][a-z]*\\.?)( (?-i:[A-Z][a-z]+))?,? (on|via) (google|yelp|facebook)\\b"
+      ],
+      "unless_any": [
+        "shared with (his|her|their|the patient's|the parent's|a parent's) written (permission|authorization)"
+      ],
+      "message": "A review is a patient telling the world they are a patient; reposting it as marketing still needs the reviewer's HIPAA authorization (consent.md) and the review must be quoted word for word. With a valid entry, end the post with 'Shared with their written permission.'",
+      "source": "45 CFR 164.508(a)(3); FTC Rule on Consumer Reviews and Testimonials, 16 CFR 465",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "REVIEW-REPLY-PHI",
+      "level": "block",
+      "title": "A reply to a review confirms the reviewer is a patient or mentions care",
+      "if_any": [
+        "\\b(feedback|your review|sorry to hear|we('| a)re (so )?sorry|apolog\\w+|reaching out|your comments?)\\b[\\s\\S]{0,600}?\\b(you (are|were|have been) (a |our )?patients?|as (a|our) patients?|your (visit|appointment|treatment|procedure|records?|chart|x-?rays?|bill|balance|claim|insurance|crown|implant|filling|cleaning|root canal|extraction|surgery|dentist|hygienist)|when you (came in|were here|were in)|we (saw|treated|examined) you|our records (show|indicate)|according to our (records|chart|notes)|in the chair)\\b",
+        "\\b(you (are|were|have been) (a |our )?patients?|as (a|our) patients?|your (visit|appointment|treatment|procedure|records?|chart|x-?rays?|bill|balance|claim|insurance)|when you (came in|were here)|we (saw|treated|examined) you|our records (show|indicate)|according to our (records|chart|notes))\\b[\\s\\S]{0,600}?\\b(feedback|your review|sorry to hear|we('| a)re (so )?sorry|apolog\\w+|reaching out|please (call|contact|reach))\\b"
+      ],
+      "message": "A public reply may not confirm that the reviewer is or was a patient, or mention a visit, appointment, treatment, procedure, bill, insurance or records, even if the reviewer described them. Thank, say you take feedback seriously, and invite them to call the office.",
+      "source": "45 CFR 164.502(a); HHS OCR resolution agreements with Elite Dental Associates (Oct 2019, $10,000) and New Vision Dental (Dec 2022, $23,000)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "BEFORE-AFTER",
+      "level": "block",
+      "title": "Before and after without the authorization line and typical-results wording",
+      "if_any": [
+        "\\bbefore\\s*(and|&|/|\\+|vs\\.?|to)\\s*after\\b",
+        "#beforeandafter|#beforeafter|\\bsmile (makeover|transformation) (reveal|results)\\b"
+      ],
+      "unless_all": [
+        "shared with (his|her|their|the patient's|the parent's|a parent's) written (permission|authorization)",
+        "\\bresults (vary|differ|will vary|can vary)\\b"
+      ],
+      "message": "A before and after shows a patient's mouth and result: it needs a consent.md entry covering this network, the authorization line, and a line that results vary. Show only what the authorization covers; no retouching.",
+      "source": "45 CFR 164.508(a)(3); ADA Code 5.F.2(c) (unjustified expectations about results); FTC Endorsement Guides, 16 CFR 255.2",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CLAIM-PAINLESS",
+      "level": "block",
+      "title": "\"Painless\" or \"pain-free\" promise",
+      "if_any": [
+        "\\b(painless(ly)?|pain[- ]free|won'?t feel a thing|(without|zero|no) (any )?pain at all|100% (comfortable|pain))\\b"
+      ],
+      "message": "Nobody can promise how a procedure will feel to every person. Describe what you do instead: comfort options, numbing, taking breaks, sedation if you offer it.",
+      "source": "ADA Code 5.F and Advisory Opinion 5.F.2(c); FTC Act section 5 (health claims need competent and reliable scientific evidence)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CLAIM-GUARANTEE",
+      "level": "block",
+      "title": "Guaranteed result or outcome",
+      "if_any": [
+        "\\bguarantee(s|d|ing)?\\b",
+        "\\b(100%|always) (success(ful)?|effective|results?|safe)\\b"
+      ],
+      "message": "A clinical result cannot be guaranteed, and a guarantee creates an unjustified expectation. Say what you do and what people can generally expect.",
+      "source": "ADA Code 5.F.2(c); ADA Advisory Opinion 5.F.7 (2025, social media)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CLAIM-PERMANENT",
+      "level": "block",
+      "title": "\"Permanent\" or \"lasts forever\" claim",
+      "if_any": [
+        "\\bpermanent(ly)?\\b(?!\\s+(teeth|tooth|molars?|dentition|retainers?))",
+        "\\b(last(s|ing)? (forever|a lifetime|for life)|lifetime (results|smile|fix)|never (need|have to get) (another|to replace))\\b"
+      ],
+      "message": "Fillings, crowns, veneers and implants need care and can fail or need replacing. Say how long they commonly last only with a source, or describe the care that helps them last. ('Permanent teeth' as the anatomy term is fine.)",
+      "source": "ADA Code 5.F.2(a),(c); FTC Act section 5",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CLAIM-SUPERIOR",
+      "level": "flag",
+      "title": "Superlative or superiority claim no one can verify",
+      "if_any": [
+        "\\b(best|top|#1|number one|no\\. ?1) (dentists?|dental (office|practice|care|team)|in town|in the (city|area|state))\\b",
+        "\\bbest dentist\\b",
+        "\\b(safest|most advanced|most experienced|most gentle|highest quality) (dentist|dental|care|technology|practice|office|team)\\b"
+      ],
+      "unless_any": [
+        "\\bsource:",
+        "\\baccording to\\b",
+        "\\bvoted\\b[^.\\n]{0,60}\\b(by|in) [A-Z]"
+      ],
+      "message": "An objective claim that your care is better than other dentists' needs substantiation the post shows; a subjective one can still mislead. Use a specific fact from facts.md instead.",
+      "source": "ADA Code 5.F.2(d) and 5.F.7 (2025)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "SPECIALIST-CLAIM",
+      "level": "flag",
+      "title": "\"Specialist\" or specialization wording",
+      "if_any": [
+        "\\bspeciali(st|sts|ze|zes|zed|zing|zation|ty)\\b",
+        "\\bboard[- ]certified\\b",
+        "\\b(practice|office) (is )?limited to\\b"
+      ],
+      "message": "Only a dentist who completed the education for one of the 12 recognized specialties may announce as a specialist, as 'specialist in <specialty>'. A general dentist (practice_type: general) must not say or imply it: the writer rewrites it to 'we offer ...' and adds the provider statement.",
+      "source": "ADA Code 5.H and 5.I; National Commission on Recognition of Dental Specialties and Certifying Boards (12 specialties, checked 2026-11-19); state dental board rules (vary)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "SPECIALTY-NOT-RECOGNIZED",
+      "level": "block",
+      "title": "Specialist in an area that is not a recognized dental specialty",
+      "if_any": [
+        "\\b(cosmetic|aesthetic|implant|implants|sedation|invisalign|aligner|veneer|smile|tmj|holistic|biological|laser|sleep|family|emergency|restorative|general) (dental )?(dentistry )?speciali(st|sts)\\b",
+        "\\bspeciali(st|sts|zing|zes|ze) in (cosmetic|aesthetic|implants?|implant dentistry|sedation|invisalign|aligners|veneers|smile makeovers|tmj|holistic|biological|laser|sleep|family|emergency|restorative) ?(dentistry)?\\b"
+      ],
+      "message": "Cosmetic, implant, sedation, holistic and similar areas are not recognized dental specialties; nobody may announce as a specialist in them. Say 'we offer implants' and, for a general dentist, the provider statement.",
+      "source": "ADA Code 5.H, 5.H.2, 5.I.1; NCRDSCB recognized specialties list",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "GENERAL-DENTIST-SERVICES",
+      "level": "fix",
+      "title": "Services announced without saying who provides them",
+      "if_any": [
+        "\\b(dental )?implants?\\b",
+        "\\broot canals?\\b|\\bendodontic\\w*",
+        "\\b(clear )?aligners\\b|\\binvisalign\\b|\\bbraces\\b|\\borthodontic\\w*",
+        "\\b(wisdom (teeth|tooth)|extractions?|oral surgery)\\b",
+        "\\b(gum (disease )?treatment|periodontal (therapy|treatment)|deep cleanings?|scaling and root planing)\\b",
+        "\\b(veneers|dentures|bridges|crowns|same[- ]day crowns|sedation|sleep dentistry)\\b"
+      ],
+      "unless_any": [
+        "\\bgeneral dentists?\\b",
+        "\\bspecialist in (dental anesthesiology|dental public health|endodontics|oral and maxillofacial (pathology|radiology|surgery)|oral medicine|orofacial pain|orthodontics|pediatric dentistry|periodontics|prosthodontics)\\b"
+      ],
+      "append": "{provider_statement}",
+      "message": "When a practice announces services, a general dentist states that a general dentist provides them, so nobody reads a specialist into it. The profile's provider_statement is appended (e.g. 'Dr. Maya Okafor, DDS, is a general dentist.').",
+      "source": "ADA Code 5.I (general practitioner announcement of services)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "UNSUBSTANTIATED-HEALTH",
+      "level": "block",
+      "title": "Health claim without scientific support (detox, cure, toxic fillings)",
+      "if_any": [
+        "\\b(detox\\w*|remove(s)? toxins|toxic (fillings?|metals?|amalgam)|mercury poisoning)\\b",
+        "\\b(cures?|reverse(s)?|heal(s)?)\\b[^.\\n]{0,25}\\b(cavities|tooth decay|gum disease|periodontitis|anxiety|migraines?|sleep apnea)\\b",
+        "\\bregrow (your )?(teeth|enamel|gums)\\b"
+      ],
+      "message": "Claims that a dental service removes toxins from the body, cures disease or regrows tissue need scientific evidence the post can point to; holistic and 'toxic removal' claims are named in the ADA's 2025 social media opinion.",
+      "source": "ADA Advisory Opinion 5.F.7 (2025); FTC Act section 5 and FTC Health Products Compliance Guidance (2022)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "FLUORIDE-CLAIM",
+      "level": "flag",
+      "title": "Fluoride safety or danger claim without a source",
+      "if_any": [
+        "\\bfluorid\\w*\\b[^.\\n]{0,50}\\b(safe|unsafe|dangerous|toxic|harmful|poison\\w*|neurotoxin|lowers? iq)\\b",
+        "\\b(safe|unsafe|dangerous|toxic|harmful|poison\\w*)\\b[^.\\n]{0,30}\\bfluorid\\w*"
+      ],
+      "unless_any": [
+        "\\bsource:",
+        "\\baccording to\\b",
+        "\\b(ADA|CDC|American Dental Association|FDA)\\b[^.\\n]{0,40}\\b(says|recommends|states)\\b"
+      ],
+      "message": "The ADA's 2025 social media opinion names public statements about fluoride's safety and efficacy without studies behind them. Attribute the statement to its source (ADA, CDC) and link it.",
+      "source": "ADA Advisory Opinion 5.F.7 (2025)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "FEE-SPLIT-INFLUENCER",
+      "level": "flag",
+      "title": "Influencer or patient paid per patient or by a share of fees",
+      "if_any": [
+        "\\b(earn|get|receive|pay(s|ing)?|paid|commission)\\b[^.\\n]{0,40}\\b(\\d+\\s?%|percent|commission|per (new )?patient|for every (new )?patient|each (new )?patient( who books)?)\\b",
+        "\\b(affiliate|ambassador|influencer|creator) (code|program|link|partnership)\\b",
+        "\\brefer(ral)? (a friend|program|bonus|reward)\\b[^.\\n]{0,60}\\b(\\$\\d+|cash|gift card|credit|reward)\\b"
+      ],
+      "message": "Paying an influencer, or a current or past patient, a set amount or a percentage of fees from the patients they bring is fee splitting under the ADA Code (2025), and per-patient referral rewards can break state anti-kickback rules. Pay a flat fee for the promotion, disclose it (#ad), and check your state board.",
+      "source": "ADA Code 4.E and Advisory Opinion 4.E.1 (2025 edition); FTC Endorsement Guides, 16 CFR 255.5; state rules (not verified one by one)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "OFFER-CONDITIONS",
+      "level": "flag",
+      "title": "Price or free offer without its conditions",
+      "if_any": [
+        "\\$\\s?\\d[\\d,]*[^.\\n]{0,30}\\b(exam|cleaning|x-?rays?|whitening|implants?|crowns?|veneers|aligners|special|new patients?)\\b",
+        "\\b(exam|cleaning|whitening|implants?|crowns?|veneers|aligners|special)\\b[^.\\n]{0,20}\\$\\s?\\d",
+        "\\bfree (exam|consult(ation)?|x-?rays?|whitening|cleaning|second opinion)\\b"
+      ],
+      "unless_any": [
+        "\\b(conditions|restrictions|exclusions|limitations) apply\\b",
+        "\\b(for|to) (new )?patients without (dental )?insurance\\b",
+        "\\bincludes\\b[^.\\n]{0,80}\\b(does not include|not included|excludes)\\b"
+      ],
+      "message": "A price or a free service says who qualifies (new patients, without insurance), what is included and what is not. Several state boards set further rules for fee ads (not verified one by one).",
+      "source": "ADA Code 5.F.2(b) (omitting a material fact); FTC Act section 5; state dental board advertising rules",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "INSURANCE-WAIVER",
+      "level": "flag",
+      "title": "Waiving copays or deductibles, or 'no out of pocket'",
+      "if_any": [
+        "\\bwaive(s|d)? (your |the |all )?(co-?pays?|deductibles?|co-?insurance|out[- ]of[- ]pocket)\\b",
+        "\\bwe('ll| will)? (cover|pay|eat) (your |the )?(co-?pay|deductible)\\b",
+        "\\b(no|zero|\\$0) out[- ]of[- ]pocket\\b"
+      ],
+      "message": "Routinely waiving a patient's share while billing the plan the full fee can misstate the fee to the insurer (ADA Code 5.B) and break plan contracts or state law. Check with your plan contracts before posting.",
+      "source": "ADA Code 5.B and Advisory Opinion 5.B.1 (waiver of copayment)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "BENEFITS-RESET-HEDGE",
+      "level": "fix",
+      "title": "A benefits deadline stated as true for every plan",
+      "if_any": [
+        "\\b(benefits?|maximum|insurance|coverage|plan)\\b[^.\\n]{0,60}\\b(expire|expires|reset|resets|run out|runs out|start over|starts over|disappear|go away|use it or lose it|don'?t roll over|do not roll over)\\b",
+        "\\buse it or lose it\\b",
+        "\\b(expire|expires|reset|resets|run out|runs out|start over|starts over)\\b[^.\\n]{0,40}\\b(dec(ember)?\\.? 31|end of the year|new year|jan(uary)?\\.? 1)\\b"
+      ],
+      "unless_any": [
+        "\\bcheck your plan\\b",
+        "\\bplans differ\\b",
+        "\\bif your (dental )?plan (runs on|follows|uses) the calendar year\\b[\\s\\S]*\\b(ask|check)\\b"
+      ],
+      "append": "Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer.",
+      "message": "Many dental plans run on the calendar year, not all. Say 'if your plan runs on the calendar year' and add the line that plans differ.",
+      "source": "ADA MouthHealthy, 'Use Dental Insurance Before the End of the Year' (read 2026-11-19); FTC Act section 5",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CHILD-PATIENT",
+      "level": "flag",
+      "title": "A child appears or is described as a patient",
+      "if_any": [
+        "\\b(his|her|their|this little|our little|our youngest)\\s+(first (visit|cleaning|checkup|tooth|dental))\\b",
+        "\\b(kiddo|little one|little patient|cavity[- ]free (kid|club))\\b[^.\\n]{0,40}(@|\\bphoto\\b|\\bpicture\\b|(?-i:[A-Z][a-z]+))"
+      ],
+      "message": "A child's photo or story needs a parent or guardian's authorization in consent.md (the minor cannot sign), no full name, school or town, and the photo should not show the child's face if the authorization does not cover it.",
+      "source": "45 CFR 164.502(g) (personal representatives) and 164.508",
+      "checked": "2026-11-19"
+    }
+  ]
+}

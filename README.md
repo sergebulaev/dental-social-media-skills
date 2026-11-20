@@ -1,0 +1,158 @@
+# Dental Social Media Skills for Claude and Codex
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/sergebulaev/dental-social-media-skills?color=0E7490&label=release" alt="Latest release">
+  <img src="https://img.shields.io/badge/Claude_Code-Compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code Compatible">
+  <img src="https://img.shields.io/badge/Codex-Compatible-111827" alt="Codex Compatible">
+  <img src="https://img.shields.io/badge/Claude-Skills-8A63D2" alt="Claude Skills">
+  <img src="https://img.shields.io/badge/License-MIT-22C55E.svg" alt="MIT License">
+  <img src="https://img.shields.io/badge/PRs-welcome-F59E0B.svg" alt="PRs Welcome">
+</p>
+
+**Claude skills for dental social media.** Three skills for dentists and
+dental practices: a **monthly content calendar**, a **post writer that
+checks HIPAA** (no patient name, handle, photo or story without a signed
+authorization in your consent ledger) and the **ADA Code** (no
+"painless", "guaranteed", "permanent" or "specialist" claims a general
+dentist cannot make), and the **Benefits Countdown**: many dental plans run
+on the calendar year and on most plans unused benefits do not roll over, so the skill
+drafts countdown posts at the days you choose before Dec 31, plus
+Children's Dental Health Month, Dental Hygiene Month, mouthguard and
+Halloween posts, and **HIPAA-safe replies to Google and Yelp reviews** that
+never confirm the reviewer is a patient. Posts land as drafts in
+[Publora](https://publora.com/?utm_source=dental-social-media-skills&utm_medium=skill&utm_content=readme)
+for Facebook, Instagram, LinkedIn, Threads, X and more. Dental social media
+post ideas included: 100+ of them.
+
+
+## What you can do
+
+- "Write the year-end benefits countdown post" -> the days left before
+  Dec 31, your open days left, worded for calendar-year plans only, a stat
+  card, drafts in Publora.
+- "Check this post: Painless implants guaranteed! Thanks @jane.doe for
+  trusting us with your root canal" -> FAIL: a patient handle and treatment
+  with no consent ledger entry (HIPAA), "painless" and "guaranteed" (ADA
+  Code 5.F); rewritten without them.
+- "Reply to this 1-star Google review" -> two short replies that thank the
+  reviewer, never say patient, visit or treatment, and move the
+  conversation to a phone call.
+- "Plan February" -> Children's Dental Health Month, Valentine's candy
+  tips, team posts, education and the Presidents Day hours
+  from the holiday list.
+
+
+## The 3 skills
+
+| Skill | What it does | Say |
+|---|---|---|
+| `dental-content-planner` | First run: a short interview about your dental practice (saved as memory). Then a month plan: dated hooks, data posts, evergreen ideas, network and format per post | "Plan my posts for next month" |
+| `dental-post-writer` | A post per network in your voice, the HIPAA and ADA Code check with every fix shown, a data card or your photo, a draft in Publora | "Write a post about why kids need a sports mouthguard" |
+| `dental-benefits-countdown` | **Benefits Countdown.** Many dental plans run on the calendar year, and on most plans unused benefits do not roll over. The skill counts down to Dec 31 at the offsets you choose, adds Children's Dental Health Month, Dental Hygiene Month, mouthguard and Halloween posts, and drafts public replies to Google and Yelp reviews that never confirm the reviewer is a patient. | "Write the year-end benefits countdown post" |
+
+## Start in Claude Desktop (no coding)
+
+1. Make a folder for your dental practice's social media, for example `Social`.
+2. In Claude Desktop open **Customize**, **Plugins**, **Add**, **Add
+   marketplace**, **Add from a repository**, paste
+   `sergebulaev/dental-social-media-skills` and install the plugin.
+3. Optional: connect the **Publora** connector (drafts and scheduling) and
+   the **Pixfaro** connector (data cards) under Customize, Connectors.
+4. Start a session in your `Social` folder and say: **"Plan my posts for next month"**.
+
+## Other ways to install
+
+**Claude Code**
+
+```
+/plugin marketplace add sergebulaev/dental-social-media-skills
+/plugin install dental-social-media-skills@dental-social-media-skills
+```
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add sergebulaev/dental-social-media-skills
+codex plugin add dental-social-media-skills@dental-social-media-skills
+```
+
+**claude.ai (web)**: Customize, Plugins, Add marketplace,
+`sergebulaev/dental-social-media-skills`.
+
+**Any agent that reads SKILL.md (OpenClaw and others)**
+
+```bash
+npx skills add sergebulaev/dental-social-media-skills
+```
+
+## What it needs
+
+| You have | What works |
+|---|---|
+| Nothing but Claude or Codex | memory, monthly plans, posts with the compliance check, the signature skill with data you paste; you copy the final text |
+| A Publora account ([free Starter plan](https://publora.com/pricing?utm_source=dental-social-media-skills&utm_medium=skill&utm_content=readme): 3 accounts, 15 posts a month; Pro for more) | drafts land in Publora with the picture attached; scheduling after your yes; the autopilot |
+| Optional: a Pixfaro key or connector ($1 free credit) | data cards for posts (about $0.02 each) |
+| Optional: an Anthropic API key | the autopilot writes with Claude instead of templates |
+
+Publora plans on [publora.com/pricing](https://publora.com/pricing?utm_source=dental-social-media-skills&utm_medium=skill&utm_content=readme) (read
+2026-11-19): Starter free forever (3 social accounts, 15 posts a month, 3
+scheduled at a time up to 7 days ahead, all networks except X); Pro from $5.99
+per account a month.
+
+## Rules it checks
+
+- HIPAA authorization (45 CFR 164.508) for any patient photo, name, handle, story or review; a consent ledger, no entry no post.
+- Review replies that never confirm a patient relationship or mention care (HHS OCR settlements with dental practices, 2019 and 2022).
+- American Dental Association (ADA) Code 5.F and Advisory Opinion 5.F.7 (2025, social media): no false, misleading or unsubstantiated claims ("painless", "guaranteed", "permanent").
+- ADA Code 5.H and 5.I: "specialist" only in the 12 recognized specialties; general dentists say so when announcing services.
+- ADA Advisory Opinion 4.E.1 (2025): influencers paid a share of patient fees are fee splitting; FTC endorsement and review rules.
+
+
+The rules are the bundle's reading of public sources, each with its source
+and the date it was checked (`references/compliance.md`, verified
+2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+for your posts.**
+
+## Autopilot: posts while you work
+
+`.github/workflows/autopilot.yml` watches the dental benefits calendar (countdown dates before Dec 31) and the dental observance dates on a schedule
+and leaves **drafts** in Publora, never live posts. Fork, add
+`autopilot/config.json` and the `PUBLORA_API_KEY` secret, done. Details:
+`references/autopilot.md`. No model key? It writes from templates (`--no-llm`).
+
+## Memory
+
+Your business lives in `./dental-memory/` in your working folder:
+profile (city, ZIPs, state, practice type, the dentist line, open days, the review reply contact), voice, rules, facts,
+ideas, lessons, consent. Plain markdown. Keep it private.
+
+## Where the ideas come from
+
+- **The benefits calendar**: countdown dates before Dec 31 for calendar-year plans, or your patients' own plan year (automatic, date-driven).
+- **Dental observances**: National Children's Dental Health Month (February, ADA), National Dental Hygiene Month (October, ADHA).
+- **MyHealthfinder** (ODPHP, health.gov): plain-language oral health topics with a source link.
+- **US public holidays**: open days left before the deadline, holiday hours.
+- Your own: team news, technology you have, community events, consented stories only.
+
+
+Full list with URLs, schedules and the manual fallback: `references/sources.md`.
+100+ post ideas: `references/post-ideas.md`. Year calendar: `references/calendar.md`.
+
+<details>
+<summary>For developers</summary>
+
+- Runtime is Python standard library only. `lib/` holds the compliance lint
+  (`lib/compliance.py` + `references/compliance-rules.json`), the number check
+  (`lib/provenance.py`), feed parsers (`lib/feeds/`), Publora and Pixfaro
+  clients, memory helpers.
+- `python3 scripts/check_post.py post.txt --memory ./dental-memory --source data.json --fix`
+- `python3 -m unittest discover -s tests` (offline), `python3 evals/run_evals.py --list`
+  (behaviour evals against a fake Publora, needs the `claude` CLI).
+- Part of a family of vertical social media skill bundles sharing one core;
+  shared files are listed in `.vertical-core.json`.
+
+</details>
+
+---
+
+Built by Serge Bulaev, founder of Publora. MIT License.

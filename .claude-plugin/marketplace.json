@@ -1,0 +1,41 @@
+{
+  "name": "dental-social-media-skills",
+  "owner": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "metadata": {
+    "description": "Claude skills for dental social media: post ideas from the dental benefits calendar and health months, HIPAA and ADA Code check, images and scheduling. Claude Code, Codex, Claude."
+  },
+  "plugins": [
+    {
+      "name": "dental-social-media-skills",
+      "source": "./",
+      "description": "3 skills for dentists and dental practices in Claude and Codex: a monthly social media content calendar, a post writer with a HIPAA consent, ADA Code (no painless, guaranteed or specialist claims) and FTC check, and the Benefits Countdown that drafts year-end dental benefits posts, Children's Dental Health Month and Dental Hygiene Month posts, plus review replies that never confirm a patient. Business memory, drafts in Publora, a date-driven autopilot.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Serge Bulaev",
+        "url": "https://github.com/sergebulaev"
+      },
+      "homepage": "https://github.com/sergebulaev/dental-social-media-skills",
+      "license": "MIT",
+      "keywords": [
+        "dental",
+        "dentist",
+        "dental-practice",
+        "dental-marketing",
+        "social-media",
+        "content-calendar",
+        "hipaa",
+        "ada-code",
+        "review-replies",
+        "claude-skills",
+        "codex-skills",
+        "agent-skills",
+        "anthropic",
+        "ai-agents"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "dental",
+  "slug_prefix": "dental",
+  "repo": "dental-social-media-skills",
+  "display_name": "Dental Social Media Skills",
+  "memory_dir_name": "dental-memory",
+  "memory_env": "DENTAL_MEMORY_DIR",
+  "skills": {
+    "planner": "dental-content-planner",
+    "writer": "dental-post-writer",
+    "signature": "dental-benefits-countdown"
+  },
+  "languages": [
+    "en"
+  ],
+  "domains": [
+    "health"
+  ],
+  "feeds": [
+    "myhealthfinder"
+  ]
+}

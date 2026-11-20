@@ -1,0 +1,142 @@
+{
+    "Result": {
+        "Error": "False",
+        "Total": 2,
+        "Query": {
+            "ApiVersion": "4",
+            "ApiType": "topicsearch",
+            "TopicId": null,
+            "CategoryId": null,
+            "Keyword": "teeth",
+            "Age": null,
+            "Sex": null,
+            "Pregnant": null,
+            "Lang": "en",
+            "Type": null,
+            "ReturnType": "json",
+            "Callback": null,
+            "APiType": "topicsearch"
+        },
+        "Language": "English",
+        "Resources": {
+            "Resource": [
+                {
+                    "Type": "Topic",
+                    "Id": "530",
+                    "Title": "Take Care of Your Child\u0027s Teeth",
+                    "TranslationId": "530",
+                    "Categories": "Checkups for Children and Teens",
+                    "MyHFTitle": "",
+                    "MyHFCategory": "",
+                    "MyHFCategoryHeading": "",
+                    "LastUpdate": "1794933731",
+                    "ImageUrl": "https:\/\/odphp.health.gov\/sites\/default\/files\/2022-06\/tcoyct.jpg",
+                    "ImageAlt": "A woman and child brushing their teeth.",
+                    "AccessibleVersion": "https:\/\/odphp.health.gov\/myhealthfinder\/doctor-visits\/regular-checkups\/take-care-your-childs-teeth",
+                    "RelatedItems": {
+                        "RelatedItem": [
+                            {
+                                "Type": "Topic",
+                                "Id": "30539",
+                                "Title": "Eat Healthy",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/health-conditions\/diabetes\/eat-healthy"
+                            },
+                            {
+                                "Type": "Topic",
+                                "Id": "544",
+                                "Title": "Get Your Child the HPV Vaccine",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/doctor-visits\/vaccines-shots\/get-your-child-hpv-vaccine"
+                            },
+                            {
+                                "Type": "Topic",
+                                "Id": "30608",
+                                "Title": "Healthy Snacks: Quick Tips for Parents",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/healthy-living\/nutrition\/healthy-snacks-quick-tips-parents"
+                            }
+                        ]
+                    },
+                    "Sections": {
+                        "section": [
+                            {
+                                "Title": "The Basics: Overview ",
+                                "Content": "\u003Cp\u003EIt\u0027s important to keep your child\u2019s first teeth \u2014 or baby teeth \u2014 healthy. Baby teeth hold space for adult\u0026nbsp;teeth. Taking care of your child\u2019s teeth will protect them from tooth decay\u0026nbsp;(cavities).\u003C\/p\u003E\u003Cp\u003ETooth decay can:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022e5aab2b3dbfa44368b7e2cee96aef9ea9\u0022\u003ECause your child pain\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e0335717eb72c245716e2935695f4b6cc\u0022\u003EMake it hard for your child to chew\u003C\/li\u003E\u003Cli data-list-item-id=\u0022ea908ea7cc3cf18089c5cb16013a53953\u0022\u003ELead to your child having a harder time in school\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e8b83539473e2bde4416732ae7f0ee5e3\u0022\u003ECreate problems with your child\u2019s adult teeth\u003C\/li\u003E\u003C\/ul\u003E\u003Ch4\u003ETake simple steps to prevent tooth decay.\u003C\/h4\u003E\u003Cp\u003EMost babies will get their first tooth around age 6 months. Start these healthy habits now so your child\u2019s smile will stay healthy!\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022eabcec41b8e4e7a4527185127ccd74b12\u0022\u003EWipe your baby\u0027s gums with a clean cloth 2 times a day before they get any teeth.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e93ea6d1f1a55755ec226369cbd7ec484\u0022\u003EStart cleaning your baby\u2019s teeth 2 times a day as soon as they come in.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e1864ded30a5208d02f4904d18e6bd120\u0022\u003ETeach your child to brush 2 times a day.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e2c67e32de2de9ef66f8d343446d2c51f\u0022\u003EProtect your child\u2019s teeth with fluoride.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e4a20e4e5dc1ba8a973c6e77feff49e98\u0022\u003EGive your baby a variety of healthy choices, such as protein foods, dairy, vegetables, fruits, healthy fats, and whole grains, when they\u2019re ready to start eating solid foods.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e07f17ee1fc8ba0b1fcd6c95f611f9427\u0022\u003EAvoid highly processed packaged, prepared, ready-to-eat, or other foods that are sweet, such as cookies and candy. These foods have added sugar.\u003C\/li\u003E\u003Cli data-list-item-id=\u0022eda265b7457cb86661e83d0b3e3d9efb0\u0022\u003ETake your child to the dentist for regular checkups.\u003C\/li\u003E\u003C\/ul\u003E\u003Cp\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.cdc.gov\/oral-health\/prevention\/oral-health-tips-for-children.html?_label_=Learn+more+about+keeping+your+child%27s+mouth+healthy\u0022 id=\u0022anch_38\u0022\u003ELearn more about keeping your child\u0027s mouth healthy\u003C\/a\u003E.\u003C\/p\u003E"
+                            },
+                            {
+                                "Title": "The Basics: Tooth Decay",
+                                "Content": "\u003Ch4\u003EWhat is tooth decay?\u003C\/h4\u003E\u003Cp\u003ETooth decay happens because bacteria (germs)\u0026nbsp;in our mouths turn sugar from the food we eat into acid. Over time, the acid can cause cavities (holes) in teeth.\u003C\/p\u003E\u003Ch4\u003EIs my child at risk for tooth decay?\u003C\/h4\u003E\u003Cp\u003ETooth decay is one of the most common childhood diseases. More than 5 in 10 kids have had decay in their baby teeth by the time they\u0027re 8 years old.\u003C\/p\u003E\u003Cp\u003EEating and drinking lots of sugary foods and drinks puts your child at higher risk for tooth decay. But healthy habits, like brushing and going to the dentist, can prevent tooth decay.\u003C\/p\u003E"
+                            },
+                            {
+                                "Title": "Take Action: Brushing Tips",
+                                "Content": "\u003Cp\u003EFollow these steps to help you take good care of your child\u2019s teeth.\u003C\/p\u003E\u003Ch4\u003EStart with the first tooth.\u003C\/h4\u003E\u003Cp\u003EAs soon as your baby\u2019s teeth start coming in, clean them regularly with a smear of fluoride toothpaste (the size of a grain of rice) and a soft children\u2019s toothbrush. Clean your baby\u2019s teeth 2 times a day \u2014 especially right before bedtime.\u003C\/p\u003E\u003Cp\u003EIf your child is younger than 2 years, ask their doctor or dentist when it\u0027s time to start using fluoride toothpaste.\u003C\/p\u003E\u003Ch4\u003ETeach your child to brush 2 times a day with fluoride toothpaste.\u003C\/h4\u003E\u003Cp\u003EStarting around age 3 years, use a pea-sized amount of toothpaste to brush your child\u2019s teeth. Make sure your child spits out the toothpaste after brushing \u2014 if young children swallow too much fluoride toothpaste, their adult teeth may have white spots.\u003C\/p\u003E\u003Cp\u003EAround age 6 years, kids can start to brush their own teeth. Watch your child to make sure they:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022e0aa450d6c9b9be5d489d8cfe69d4f649\u0022\u003EBrush all of their teeth\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e762586dd5ba0ede1448e554969ac4da8\u0022\u003EBrush for about 2 minutes each time\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e539681fc74de1d0e030ec6533ec444ec\u0022\u003ESpit out the toothpaste instead of swallowing it\u0026nbsp;\u003C\/li\u003E\u003C\/ul\u003E\u003Ch5\u003EMake brushing teeth fun.\u003C\/h5\u003E\u003Cp\u003EGetting kids to brush their teeth can be hard. Here are some ways you can help make it fun for them:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022e1aea1bf9411fd14989518e96b8a246b4\u0022\u003ELet your child choose a toothbrush in a favorite color or with a character from a TV show or movie \u2014 just make sure it\u2019s the right size for your child\u2019s mouth\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e4a2c582182111d6279f87a1a6443bf39\u0022\u003EFind books or shows with stories about brushing \u2014 then you can use the characters as an example when it\u0027s time for your child to brush their own teeth\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e06dd8a9f85ce128fd83828fc9ce2a11a\u0022\u003ESing or play a song to help your child brush for 2 minutes\u003C\/li\u003E\u003C\/ul\u003E"
+                            },
+                            {
+                                "Title": "Take Action: Use Fluoride",
+                                "Content": "\u003Ch4\u003EProtect your child\u2019s teeth with fluoride.\u003C\/h4\u003E\u003Cp\u003EFluoride is a mineral that helps protect teeth from decay.\u003C\/p\u003E\u003Ch5\u003EUse fluoride toothpaste.\u003C\/h5\u003E\u003Cp\u003EWhen you shop for toothpaste, read the label to be sure it has fluoride.\u003C\/p\u003E\u003Ch5\u003EAsk your child\u2019s doctor about fluoride varnish.\u003C\/h5\u003E\u003Cp\u003EAfter your child\u2019s first tooth comes in, ask the doctor to give them fluoride varnish (a thin coating of fluoride put on the teeth). Fluoride varnish helps prevent tooth decay.\u003C\/p\u003E\u003Ch5\u003EFind out if there\u2019s fluoride in your water.\u003C\/h5\u003E\u003Cp\u003EFluoride is added to the drinking water in many towns and cities. \u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/nccd.cdc.gov\/DOH_MWF\/Default\/Default.aspx?_label_=Check+to+see+if+the+tap+water+in+your+area+has+fluoride+in+it\u0022\u003ECheck to see if the tap water in your area has fluoride in it\u003C\/a\u003E, or call your local water company and ask. If your water doesn\u0027t have fluoride added, ask your doctor or dentist if your child needs to take fluoride supplements.\u003C\/p\u003E\u003Ch5\u003EGive your child tap water to drink.\u003C\/h5\u003E\u003Cp\u003EIf your water has fluoride added, be sure to give your child tap water to drink instead of bottled water. Most bottled water doesn\u2019t have enough fluoride in it to protect your child\u2019s teeth from decay. Check with your local water provider to make sure your tap water is safe to drink.\u003C\/p\u003E"
+                            },
+                            {
+                                "Title": "Take Action: Does My Child Need Fluoride Supplements?",
+                                "Content": "\u003Ch4\u003EAsk for supplements if your water doesn\u0027t have fluoride added.\u003C\/h4\u003E\u003Cp\u003EIf your tap water doesn\u2019t have fluoride added, ask your child\u2019s doctor or dentist for fluoride supplements (drops or tablets). Children age 6 months and older can take fluoride supplements.\u003C\/p\u003E\u003Ch5\u003EWhat about cost?\u003C\/h5\u003E\u003Cp\u003EInsurance plans must cover fluoride supplements for children who don\u0027t have fluoride in their tap water. Depending on your insurance plan, your child may be able to get fluoride supplements at no cost to\u0026nbsp;you. Check with your insurance company to find out more.\u003C\/p\u003E"
+                            },
+                            {
+                                "Title": "Take Action: Foods and Drinks",
+                                "Content": "\u003Ch4\u003EGive your child healthy foods.\u003C\/h4\u003E\u003Cp\u003EHealthy foods include vegetables, fruits, whole grains, dairy, beans, and meats \u2014 and more! Learn more about healthy food options for your child:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022efdc70c74a1f26b72cd39686c9e295def\u0022\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/myhealthfinder\/healthy-living\/nutrition\/healthy-snacks-quick-tips-parents?_label_=Get+tips+to+help+you+make+healthy%2C+kid-friendly+snacks\u0022 id=\u0022anch_50\u0022\u003EGet tips to help you make healthy, kid-friendly snacks\u003C\/a\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e4ea03d6f7817b98762f1f269be74bdea\u0022\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/myhealthfinder\/health-conditions\/diabetes\/eat-healthy?_label_=Find+more+ways+to+eat+healthy\u0022 id=\u0022anch_51\u0022\u003EFind more ways to eat healthy\u003C\/a\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Ch5\u003EMake sure your child gets enough calcium.\u003C\/h5\u003E\u003Cp\u003ECalcium is a mineral that helps make teeth strong. Milk, cheese, and yogurt are good sources of calcium.\u0026nbsp;\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/myhealthfinder\/healthy-living\/nutrition\/calcium-shopping-list?_label_=Check+out+this+shopping+list+of+foods+with+calcium\u0022 id=\u0022anch_52\u0022\u003ECheck out this shopping list of foods with calcium\u003C\/a\u003E.\u003C\/p\u003E\u003Ch5\u003EOffer your child healthy drinks.\u003C\/h5\u003E\u003Cp\u003EIf sugar from drinks stays on your child\u2019s teeth for too long, it can lead to tooth decay. To help prevent tooth decay:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022e7a41287daa5b576f31d51911abb8d88d\u0022\u003EGive your child only\u0026nbsp;water to drink between meals\u003C\/li\u003E\u003Cli data-list-item-id=\u0022eda95944fe28b30484fa8e5ff8b43ea09\u0022\u003EOnly give your child water, milk, or fortified dairy alternatives (like soy, almond, or oat milk) with a meal\u003C\/li\u003E\u003C\/ul\u003E\u003Ch5\u003EDon\u2019t put your baby to bed with a bottle.\u003C\/h5\u003E\u003Cp\u003EMilk or formula will stay on your child\u2019s teeth all night and increase their risk of tooth decay.\u003C\/p\u003E"
+                            },
+                            {
+                                "Title": "Take Action: Dental Checkups",
+                                "Content": "\u003Ch4\u003ETake your child to the dentist.\u003C\/h4\u003E\u003Cp\u003ETake your child to the dentist for a checkup by age 1. Ask your child\u2019s doctor for the name of a dentist who\u0027s good with kids.\u003C\/p\u003E\u003Cp\u003EGoing to the dentist for the first time can be scary. It might help your child to see you sitting in the dentist\u2019s chair first. You can also ask the dentist to let your child sit on your lap during the checkup.\u003C\/p\u003E\u003Cp\u003EAsk your child\u2019s dentist about how to clean your child\u2019s teeth and other ways to keep your child\u2019s mouth healthy. After the first visit, make sure to schedule regular dental checkups for your child.\u003C\/p\u003E\u003Ch5\u003EWhat about cost?\u003C\/h5\u003E\u003Cp\u003EUnder the Affordable Care Act, insurance plans must cover dental care for children. Depending on your insurance plan, you may be able to get dental care at no cost to you. Check with your insurance company to find out more.\u003C\/p\u003E\u003Cp\u003EMedicaid or the Children\u0027s Health Insurance Program (CHIP) may also cover dental care for your child at no cost. \u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.insurekidsnow.gov\/coverage?_label_=Learn+about+coverage+options+for+your+family\u0022\u003ELearn about coverage options for your family\u003C\/a\u003E.\u0026nbsp;\u003C\/p\u003E\u003Cp\u003EIf you don\u2019t have insurance, you may still be able to get free or low-cost dental care. \u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/findahealthcenter.hrsa.gov\/?_label_=Find+a+health+center+near+you+and+ask+about+dental+care\u0022\u003EFind a health center near you and ask about dental care\u003C\/a\u003E.\u003C\/p\u003E\u003Cp\u003ETo learn more, check out these resources:\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022e9fa7634e5ac2de4c15edf764cca2b95b\u0022\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.healthcare.gov\/preventive-care-children\/?_label_=Free+preventive+care+for+children+covered+by+the+Affordable+Care+Act\u0022\u003EFree preventive care for children covered by the Affordable Care Act\u003C\/a\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e5a00bc9449bbf1e75016ef77e5c378c5\u0022\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.healthcare.gov\/health-care-law-protections\/?_label_=How+the+Affordable+Care+Act+protects+you\u0022\u003EHow the Affordable Care Act protects you\u003C\/a\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e6064090a18b3f5add8f85dc2662889b5\u0022\u003E\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.cms.gov\/files\/document\/roadmap-better-care-english.pdf-0?_label_=Understanding+your+health+insurance+and+how+to+use+it+%5BPDF+-+636+KB%5D\u0022\u003EUnderstanding your health insurance and how to use it [PDF - 636 KB]\u003C\/a\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Ch5\u003EAsk your child\u2019s dentist about sealants.\u003C\/h5\u003E\u003Cp\u003EA sealant is a thin, plastic material put on the tops of back teeth to help protect them from decay. Ask your dentist about sealants for your child as soon as they get their first adult molars \u2014 around age 6 years.\u0026nbsp;\u003Ca href=\u0022https:\/\/odphp.health.gov\/myhealthfinder\/api\/outlink\/topicsearch.json\/https\/www.nidcr.nih.gov\/health-info\/dental-sealants?_label_=Get+more+information+about+sealants\u0022 id=\u0022anch_56\u0022\u003EGet more information about sealants\u003C\/a\u003E.\u003C\/p\u003E"
+                            }
+                        ]
+                    },
+                    "HealthfinderLogo": "https:\/\/odphp.health.gov\/themes\/custom\/healthfinder\/images\/MyHF.svg",
+                    "HealthfinderUrl": "https:\/\/odphp.health.gov\/myhealthfinder"
+                },
+                {
+                    "Type": "Topic",
+                    "Id": "30591",
+                    "Title": "Oral Health for Older Adults: Quick Tips",
+                    "TranslationId": "30591",
+                    "Categories": "Checkups for Adults",
+                    "MyHFTitle": "",
+                    "MyHFCategory": "",
+                    "MyHFCategoryHeading": "",
+                    "LastUpdate": "1783436300",
+                    "ImageUrl": "https:\/\/odphp.health.gov\/sites\/default\/files\/2022-06\/ohfoa.jpg",
+                    "ImageAlt": "Older man smiling.",
+                    "AccessibleVersion": "https:\/\/odphp.health.gov\/myhealthfinder\/doctor-visits\/regular-checkups\/oral-health-older-adults-quick-tips",
+                    "RelatedItems": {
+                        "RelatedItem": [
+                            {
+                                "Type": "Topic",
+                                "Id": "30531",
+                                "Title": "Protect Your Health as You Grow Older",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/healthy-living\/physical-activity\/protect-your-health-you-grow-older"
+                            },
+                            {
+                                "Type": "Topic",
+                                "Id": "30534",
+                                "Title": "Get Support If You\u0027re a Caregiver",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/healthy-living\/mental-health-and-relationships\/get-support-if-youre-caregiver"
+                            },
+                            {
+                                "Type": "Topic",
+                                "Id": "30567",
+                                "Title": "Get Your Medicare Wellness Visit Every Year",
+                                "Url": "https:\/\/odphp.health.gov\/myhealthfinder\/doctor-visits\/regular-checkups\/get-your-medicare-wellness-visit-every-year"
+                            }
+                        ]
+                    },
+                    "Sections": {
+                        "section": [
+                            {
+                                "Title": null,
+                                "Content": "\u003Cp\u003E\u003Cspan\u003ETaking care of your teeth and gums as you get older can prevent problems like toothaches, tooth decay (cavities), and tooth loss. A healthy mouth also makes it easier for you to eat well and enjoy food.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003EIt\u0027s especially important to take care of your teeth and gums if you have a health condition like diabetes or heart disease \u2014 or if you\u0027re taking medicines that can cause oral health problems.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003EFollow the steps below to keep your teeth and gums healthy as you get older.\u003C\/span\u003E\u003C\/p\u003E\u003Ch2\u003EBrush and floss your teeth every day.\u003C\/h2\u003E\u003Cp\u003E\u003Cspan\u003EBrushing and flossing helps remove dental plaque, a sticky film of bacteria (germs). If plaque builds up on your teeth, it can cause tooth decay or gum disease.\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022ed9f4d974db3f591e86ebaac74f04fbe2\u0022\u003E\u003Cspan\u003EBrush your teeth with fluoride toothpaste twice a day \u2014\u0026nbsp;brush when you wake up in the morning and before bed.\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e383e9b7157969ad47cc74d4f5d39c198\u0022\u003E\u003Cspan\u003EFloss between your teeth every day \u2014\u0026nbsp;if you have trouble flossing, ask your\u0026nbsp;dentist about using a special brush or pick instead.\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022ee77d1a66340968ee978b82116ea81da3\u0022\u003E\u003Cspan\u003EIf you have dentures, a bridge, or dental implants, be sure to clean them, too. Your dentist can tell you how.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Ch2\u003EWatch for changes in your mouth.\u003C\/h2\u003E\u003Cp\u003E\u003Cspan\u003EYour risk of getting oral cancer goes up as you get older. If you see any changes in your mouth, it\u2019s important to get them checked out.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003ESee a doctor or dentist if you have any of these symptoms for more than 2 weeks:\u003C\/span\u003E\u003C\/p\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022ea7b5b70fa13ea00faf4d1dda31457d62\u0022\u003E\u003Cspan\u003EA spot in your mouth, lip, or throat that feels uncomfortable or sore\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e39e140bc60474b59ea8ff3036f082e61\u0022\u003E\u003Cspan\u003EA lump or thick area in your mouth, lip, or throat\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e7379ca0cf2bb81ae367d697db609ef0d\u0022\u003E\u003Cspan\u003EA white or red patch in your mouth\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e80d6a3deb88e1bde9b39a1fcbb85f4a7\u0022\u003E\u003Cspan\u003ETrouble chewing, swallowing, or moving your jaw or tongue\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022ea1b6d6679ae02a3afcf9106a3e071579\u0022\u003E\u003Cspan\u003ENumbness\u0026nbsp;in your tongue or mouth\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e094bcbb078708bfa994d5e6a70e98720\u0022\u003E\u003Cspan\u003ESwelling in your jaw\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Ch2\u003ESee your dentist regularly for a checkup and cleaning.\u003C\/h2\u003E\u003Cp\u003E\u003Cspan\u003EThere\u2019s no single rule for how often people need to see the dentist \u2014 it varies from person to person. The next time you get a checkup and cleaning, ask your dentist how often you need to come in.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003EKeep in mind that Medicare doesn\u2019t cover most dental care, so you may want to get private dental insurance.\u0026nbsp;\u003C\/span\u003E\u003Ca href=\u0022https:\/\/www.hhs.gov\/answers\/health-insurance-reform\/where-can-i-find-low-cost-dental-care\/index.html\u0022\u003E\u003Cspan\u003EGet help finding low-cost dental care\u003C\/span\u003E\u003C\/a\u003E\u003Cspan\u003E.\u003C\/span\u003E\u003C\/p\u003E\u003Ch2\u003ETalk to your doctor or dentist about dry mouth.\u003C\/h2\u003E\u003Cp\u003E\u003Cspan\u003EDry mouth means not having enough saliva (spit) to keep your mouth wet. Dry mouth can make it hard to eat, swallow, or talk. It can also lead to tooth decay or an infection in the mouth.\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003EDry mouth is a side effect of some\u0026nbsp;medicines. It can also happen if you have certain health problems (like diabetes or HIV) or if you\u0027re getting chemotherapy or radiation (treatments for cancer).\u003C\/span\u003E\u003C\/p\u003E\u003Cp\u003E\u003Cspan\u003EIf you have dry mouth, talk with your doctor or dentist and ask what you can do. \u003C\/span\u003E\u003Ca href=\u0022https:\/\/www.nidcr.nih.gov\/health-info\/dry-mouth\u0022\u003E\u003Cspan\u003ELearn more about what causes dry mouth and how to treat it\u003C\/span\u003E\u003C\/a\u003E\u003Cspan\u003E.\u003C\/span\u003E\u003C\/p\u003E\u003Ch2\u003EBuild healthy habits.\u003C\/h2\u003E\u003Cul\u003E\u003Cli data-list-item-id=\u0022eb9e6029547cb8d382561959f0a6d86a5\u0022\u003E\u003Cspan\u003EEat healthy and cut down on sugary foods and drinks. This can help prevent tooth decay \u2014 and it\u2019s good for your overall health.\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e59d23a29203a7a3b5c8970a0677c22a2\u0022\u003E\u003Cspan\u003EDon\u0027t smoke or use other tobacco products. Smoking cigarettes, chewing tobacco, or using snuff puts you at higher risk for oral cancer. Smoking also raises your risk for gum disease.\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022e28a598b6836e5ad36c45c4935912b373\u0022\u003E\u003Cspan\u003EIf you smoke, make a plan to quit. If you\u2019re not sure where to start, call 1-800-QUIT-NOW (1-800-784-8669) for free help.\u003C\/span\u003E\u003C\/li\u003E\u003Cli data-list-item-id=\u0022ead57c1de6de119d38f1dec1c15bd24af\u0022\u003EIf you drink alcohol, limit your alcoholic beverages. Consuming less alcohol is better for overall health. Heavy drinking raises your risk of oral cancer.\u003C\/li\u003E\u003C\/ul\u003E"
+                            }
+                        ]
+                    },
+                    "HealthfinderLogo": "https:\/\/odphp.health.gov\/themes\/custom\/healthfinder\/images\/MyHF.svg",
+                    "HealthfinderUrl": "https:\/\/odphp.health.gov\/myhealthfinder"
+                }
+            ]
+        }
+    }
+}
