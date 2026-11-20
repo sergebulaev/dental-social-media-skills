@@ -9,10 +9,14 @@
       "if_any": [
         "@[\\w.]+[^\\n]{0,80}\\b(trust(ing|ed)? us|your (visit|appointment|treatment|procedure|smile|implants?|crowns?|veneers?|root canal|cleaning|filling|extraction|braces|aligners|surgery)|patient)",
         "\\b(thank(s| you)|congrat\\w*|welcome|shout[- ]?out( to)?|big smile to)\\b[^.\\n]{0,25}@[\\w.]+",
-        "\\b(thank(s| you)|congrat\\w*|shout[- ]?out( to)?)\\s+(to\\s+)?(?-i:[A-Z][a-z]+)( (?-i:[A-Z][a-z.]+))?\\b[^.\\n]{0,40}\\b(trust(ing|ed)? us|for (choosing|visiting)|(on )?(finishing|completing|getting)|(your|her|his|their) (visit|appointment|treatment|procedure|smile|implants?|crowns?|veneers?|root canal|cleaning|filling|extraction|braces|aligners|surgery))",
+        "\\b(thank(s| you)|congrat\\w*|shout[- ]?out( to)?)[,\\s]+(to\\s+)?((?-i:Mr|Mrs|Ms|Miss|Mx|Dr)\\.?\\s+)?(?-i:[A-Z][a-z]+)( (?-i:[A-Z][a-z]+))?\\b,?[^.\\n]{0,40}\\b(trust(ing|ed)? us|for (choosing|visiting)|(on )?(finishing|completing|getting)|(your|her|his|their) (visit|appointment|treatment|procedure|implants?|crowns?|veneers?|root canal|cleaning|filling|extraction|braces|aligners|surgery))",
         "\\b(our|my|a) (sweet |brave |amazing |wonderful )?(patient|patients) (?-i:[A-Z][a-z]+)\\b",
         "\\b(?!(?-i:Today|Tomorrow|Halloween|Valentine|Mother|Father|America|Children|Everyone|Nobody|Life|Year|Week|Month)\\b)(?-i:[A-Z][a-z]+)'s ((new|brand new|beautiful|finished) (smile|implants?|crowns?|veneers?|braces|aligners|teeth)|smile (makeover|transformation)|(root canal|treatment|braces|aligners|extraction|makeover|transformation|surgery|first visit|first cleaning))\\b",
-        "\\bpatient (of the (month|week)|spotlight|story|testimonial|transformation)\\b"
+        "\\bpatient (of the (month|week)|spotlight|story|testimonial|transformation)\\b",
+        "\\b(?!(?-i:She|He|They|We|You|It|I|Our|Everyone|Nobody|Someone)\\b)(?-i:[A-Z][a-z]+) (just |finally )?(finished|completed|got|started|is done with|said goodbye to|loves) (her|his|their) (new )?(braces|aligners|crowns?|implants?|veneers?|treatment|root canal|smile makeover|whitening|cleanings?|fillings?|extraction|surgery|dentures?|first visit|checkup)\\b",
+        "\\bmeet (?-i:[A-Z][a-z]+)\\b[^.\\n]{0,40}\\b(got|finished|completed|started|his|her|their)\\b[^.\\n]{0,15}\\b(braces|aligners|crowns?|implants?|veneers?|treatment|root canal|smile makeover|whitening|cleanings?|fillings?|extraction|surgery|dentures?|first visit|checkup)\\b",
+        "\\bthe (?-i:[A-Z][a-z]+) (family|kids|twins|household|boys|girls|crew)\\b",
+        "\\b(loved|great|so good|nice) (seeing|to see|having) ((?-i:Mr|Mrs|Ms|Miss|Mx|Dr)\\.?\\s+)?(?-i:[A-Z][a-z]+)\\b"
       ],
       "unless_any": [
         "shared with (his|her|their|the patient's|the parent's|a parent's) written (permission|authorization)"
@@ -26,12 +30,13 @@
       "level": "block",
       "title": "A patient review or testimonial is quoted without a recorded authorization",
       "if_any": [
-        "\\b(5|five)[- ]star review (from|by)\\b",
+        "\\b(5|five)[- ]stars?( review)? (from|by)\\b",
         "\\b(a|one of our|our) (patient|patients)( (just|recently))? (said|says|wrote|writes|told us|shared|left us)\\b",
-        "\\bwhat (our|my) patients (are saying|say)\\b",
+        "\\b(here'?s |see |hear )?what (our|my) patients (are saying|say)\\s*[:\"“]|\\b(here'?s|see|hear) what (our|my) patients (are saying|say)\\b",
         "\\breview of the (week|month)\\b",
         "\"[^\"\\n]{15,}\"\\s*(-|~)\\s*(?-i:[A-Z][a-z]*\\.?)",
-        "\"[^\"\\n]{15,}\"\\s*,?\\s*(?-i:[A-Z][a-z]*\\.?)( (?-i:[A-Z][a-z]+))?,? (on|via) (google|yelp|facebook)\\b"
+        "\"[^\"\\n]{15,}\"\\s*,?\\s*(?-i:[A-Z][a-z]*\\.?)( (?-i:[A-Z][a-z]+))?,? (on|via) (google|yelp|facebook)\\b",
+        "\\b(review|stars?|words) from ((?-i:Mr|Mrs|Ms|Miss|Mx|Dr)\\.?\\s+)?(?-i:[A-Z][a-z]+)\\b"
       ],
       "unless_any": [
         "shared with (his|her|their|the patient's|the parent's|a parent's) written (permission|authorization)"
@@ -53,11 +58,38 @@
       "checked": "2026-11-19"
     },
     {
+      "id": "REVIEW-REPLY-CARE",
+      "level": "block",
+      "platforms": [
+        "review_reply"
+      ],
+      "title": "A review reply names care, a visit, the dentist or the reviewer",
+      "if_any": [
+        "\\bpatients?\\b",
+        "\\b(your|the|that|this|his|her|their) (new )?(visit|appointment|treatment|procedure|records?|chart|x-?rays?|bill|balance|claim|insurance|crowns?|implants?|fillings?|cleanings?|root canal|extraction|surgery|veneers?|braces|aligners|dentures?|bridge|whitening|exam|check-?up|hygienist|dentist|case|gums?|tooth|teeth|smile|mouth|bite|wait|care|results?|numbing|sedation)\\b",
+        "\\byour new \\w+",
+        "\\bnext (visit|cleaning|appointment|check-?up|exam)\\b",
+        "\\bsee you (soon|next|again|at|in)\\b",
+        "\\bDr\\.?\\s+(?-i:[A-Z])",
+        "\\b(treatments?|procedures?|diagnos\\w*|prescri\\w*|numb\\w*|anesthe\\w*|sedation|protocol|fillings?|crowns?|implants?|root canals?|extractions?|cleanings?|x-?rays?|whitening|braces|aligners|cavit(y|ies)|gums?|tooth|teeth)\\b",
+        "\\b(remember(s|ed)? (you|your)|we (saw|treated|examined|fixed|helped) you|(loved|enjoyed) (working on|seeing|treating) you|when you (came in|were here|were in|visited)|last (monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|visit|time|month))\\b",
+        "\\b(minutes|wait(ed|ing)?|delay(ed)?|running late|schedul\\w*|front desk|billing|invoice|co-?pay|deductible|refund)\\b",
+        "^\\s*(hi|hello|dear|hey)[, ]+((?-i:Mr|Mrs|Ms|Miss|Mx|Dr)\\.?\\s+)?(?-i:[A-Z][a-z]+)\\b",
+        ",\\s*((?-i:Mr|Mrs|Ms|Miss|Mx|Dr)\\.?\\s+)?(?-i:[A-Z][a-z]+)\\s*[!.]"
+      ],
+      "message": "A public reply to a review says nothing about care, a visit, the dentist, the wait, money or the reviewer's name, even when the review does and even when it is kind. Thank, say you take feedback seriously, move it offline to review_reply_contact.",
+      "source": "45 CFR 164.502(a); HHS OCR resolution agreements with Elite Dental Associates (Oct 2019, $10,000) and New Vision Dental (Dec 2022, $23,000)",
+      "checked": "2026-11-19"
+    },
+    {
       "id": "BEFORE-AFTER",
       "level": "block",
       "title": "Before and after without the authorization line and typical-results wording",
       "if_any": [
-        "\\bbefore\\s*(and|&|/|\\+|vs\\.?|to)\\s*after\\b",
+        "\\bbefore\\s*(and|&|/|\\+|vs\\.?)\\s*after\\b[^.\\n]{0,40}\\b(photos?|pics?|pictures?|images?|smile|results?|makeover|transformation|whitening|veneers|bonding|case)\\b",
+        "\\b(photos?|pics?|pictures?|images?|smile|results?|makeover|transformation|whitening|veneers|bonding|case)\\b[^.\\n]{0,40}\\bbefore\\s*(and|&|/|\\+|vs\\.?)\\s*after\\b",
+        "(^|\\n)\\s*before\\s*(and|&|/|\\+|vs\\.?)\\s*after\\s*[:!]",
+        "\\b(?-i:[A-Z][a-z]+)'s before\\s*(and|&|/|\\+)\\s*after\\b",
         "#beforeandafter|#beforeafter|\\bsmile (makeover|transformation) (reveal|results)\\b"
       ],
       "unless_all": [
@@ -96,7 +128,7 @@
       "level": "block",
       "title": "\"Permanent\" or \"lasts forever\" claim",
       "if_any": [
-        "\\bpermanent(ly)?\\b(?!\\s+(teeth|tooth|molars?|dentition|retainers?))",
+        "\\bpermanent(ly)?\\b(?!\\)?\\s+(teeth|tooth|molars?|dentition|retainers?|ones?|incisors?|canines?|premolars?)\\b)",
         "\\b(last(s|ing)? (forever|a lifetime|for life)|lifetime (results|smile|fix)|never (need|have to get) (another|to replace))\\b"
       ],
       "message": "Fillings, crowns, veneers and implants need care and can fail or need replacing. Say how long they commonly last only with a source, or describe the care that helps them last. ('Permanent teeth' as the anatomy term is fine.)",
@@ -128,9 +160,12 @@
       "if_any": [
         "\\bspeciali(st|sts|ze|zes|zed|zing|zation|ty)\\b",
         "\\bboard[- ]certified\\b",
-        "\\b(practice|office) (is )?limited to\\b"
+        "\\b(practice|office) (is )?limited to\\b",
+        "\\b(cosmetic|aesthetic|implant|sedation|tmj|sleep|holistic|biological|laser|smile) (dentist|dentists|expert|experts|guru|pro)\\b",
+        "\\bimplantologists?\\b",
+        "\\b(expert|experts|authority) (in|on) (implants?|cosmetic|veneers|aligners|invisalign|root canals?|braces|smile makeovers)\\b"
       ],
-      "message": "Only a dentist who completed the education for one of the 12 recognized specialties may announce as a specialist, as 'specialist in <specialty>'. A general dentist (practice_type: general) must not say or imply it: the writer rewrites it to 'we offer ...' and adds the provider statement.",
+      "message": "Only a dentist who completed the education for one of the 12 recognized specialties may announce as a specialist, as 'specialist in <specialty>'. A general dentist (practice_type: general) must not say or imply it ('specialist', 'cosmetic dentist', 'implant expert', 'implantologist'): the writer rewrites it to 'we offer ...' and adds the provider statement.",
       "source": "ADA Code 5.H and 5.I; National Commission on Recognition of Dental Specialties and Certifying Boards (12 specialties, checked 2026-11-19); state dental board rules (vary)",
       "checked": "2026-11-19"
     },
@@ -204,7 +239,7 @@
       "if_any": [
         "\\b(earn|get|receive|pay(s|ing)?|paid|commission)\\b[^.\\n]{0,40}\\b(\\d+\\s?%|percent|commission|per (new )?patient|for every (new )?patient|each (new )?patient( who books)?)\\b",
         "\\b(affiliate|ambassador|influencer|creator) (code|program|link|partnership)\\b",
-        "\\brefer(ral)? (a friend|program|bonus|reward)\\b[^.\\n]{0,60}\\b(\\$\\d+|cash|gift card|credit|reward)\\b"
+        "\\brefer(ral)? (a friend|program|bonus|reward)\\b[^.\\n]{0,60}(\\$\\s?\\d+|\\b(cash|gift card|card|credit|reward|discount|% off)\\b)"
       ],
       "message": "Paying an influencer, or a current or past patient, a set amount or a percentage of fees from the patients they bring is fee splitting under the ADA Code (2025), and per-patient referral rewards can break state anti-kickback rules. Pay a flat fee for the promotion, disclose it (#ad), and check your state board.",
       "source": "ADA Code 4.E and Advisory Opinion 4.E.1 (2025 edition); FTC Endorsement Guides, 16 CFR 255.5; state rules (not verified one by one)",
@@ -248,7 +283,9 @@
       "if_any": [
         "\\b(benefits?|maximum|insurance|coverage|plan)\\b[^.\\n]{0,60}\\b(expire|expires|reset|resets|run out|runs out|start over|starts over|disappear|go away|use it or lose it|don'?t roll over|do not roll over)\\b",
         "\\buse it or lose it\\b",
-        "\\b(expire|expires|reset|resets|run out|runs out|start over|starts over)\\b[^.\\n]{0,40}\\b(dec(ember)?\\.? 31|end of the year|new year|jan(uary)?\\.? 1)\\b"
+        "\\b(expire|expires|reset|resets|run out|runs out|start over|starts over)\\b[^.\\n]{0,40}\\b(dec(ember)?\\.? 31|end of the year|new year|jan(uary)?\\.? 1)\\b",
+        "\\b(benefits?|maximum|coverage)\\b[^.\\n]{0,40}\\b(go(es)? to waste|wasted?|left on the table|leave [^.\\n]{0,20} on the table)\\b",
+        "\\b(benefits?|insurance|coverage|maximum)\\b[\\s\\S]{0,120}\\b(before|by) (dec(ember)?\\.? 31|the end of the year|year[- ]end)\\b"
       ],
       "unless_any": [
         "\\bcheck your plan\\b",

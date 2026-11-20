@@ -133,9 +133,13 @@ Before any post that names, tags, quotes or shows a patient (or a child):
 2. Use it only if `agreed` is yes and says HIPAA authorization (a staff
    photo release is not one), `expires` is after today, and `scope` lists
    this network.
-3. Then end the post with "Shared with their written permission." (for a
-   child: "Shared with a parent's written permission."). That line is what
-   the check looks for; never add it without a valid entry.
+3. Only after steps 1 and 2 found a valid entry, end the post with "Shared
+   with their written permission." (for a child: "Shared with a parent's
+   written permission."). That line switches off the HIPAA-PATIENT-ID,
+   HIPAA-TESTIMONIAL and BEFORE-AFTER blocks, so it is never added without
+   a valid entry, never "to make the check pass", and never on the owner's
+   say-so alone; `scripts/check_post.py` cross-checks it against
+   `consent.md` for the platform.
 4. Even with consent: no treatment details beyond what the authorization
    covers, no last name of a child, no school, no address.
 

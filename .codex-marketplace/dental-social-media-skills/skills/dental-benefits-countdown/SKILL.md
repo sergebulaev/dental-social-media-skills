@@ -93,7 +93,12 @@ pastes them on Google or Yelp.
 4. **Write** in the owner's voice. The plan-year sentence is always
    conditional, word for word for calendar-year deadlines:
    "If your dental plan runs on the calendar year, <deadline_label> is the
-   last day to use this year's dental benefits." Allowed: "on most plans
+   last day to use this year's dental benefits." For any other deadline:
+   "If your dental plan year ends on <deadline_label>, that is the last day
+   to use this year's benefits", "do not roll over into the next plan year"
+   (never a calendar year), and the card says "the end of your plan year".
+   If `open_days_left` is 0, leave the open-days sentence out (the trigger's
+   `open_days_sentence` field is then empty). Allowed: "on most plans
    unused benefits do not roll over" (ADA MouthHealthy). Not allowed: "your
    benefits expire Dec 31" (said to everyone), a dollar maximum ("$1,500 you
    are leaving on the table"), a treatment pitched as a reason to spend the
@@ -148,11 +153,20 @@ Dental Associates, Dallas ($10,000, announced Oct 2, 2019) and New Vision
 Dental, California ($23,000, announced Dec 14, 2022). So a public reply:
 
 - never confirms or implies the reviewer is or was a patient ("as our
-  patient", "when you came in", "we saw you", "your chart");
-- never mentions a visit, appointment, treatment, procedure, service, tooth,
-  bill, insurance, payment, wait time or anything from the review's details,
-  even to correct them, and never names the reviewer or the dentist they
-  named;
+  patient", "when you came in", "we saw you", "your chart", "remembers your
+  case", "loved working on your smile");
+- never uses any word of this list, the same list REVIEW-REPLY-CARE checks:
+  patient; visit, appointment, exam, checkup, "next visit", "next
+  cleaning", "see you soon", "see you next"; treatment, procedure,
+  protocol, numbing, sedation, diagnosis; any service (crown, implant,
+  filling, cleaning, root canal, extraction, whitening, braces, aligners,
+  X-rays) or body part (tooth, teeth, gums, smile, mouth, bite), with or
+  without "the", "your", "your new"; "your case", "your care", "your
+  results"; the wait, minutes, running late, scheduling, the front desk;
+  bill, billing, insurance, claim, copay, deductible, refund; "Dr." with a
+  name; "last Tuesday", "last week", "last visit"; the reviewer's name;
+- applies to kind reviews exactly as to angry ones ("Thanks for the 5
+  stars! Dr. Okafor loved working on your smile." breaks it twice);
 - never argues, never says "we have no record of you";
 - thanks them, says the practice takes feedback seriously, and moves the
   conversation offline to the profile's `review_reply_contact`;

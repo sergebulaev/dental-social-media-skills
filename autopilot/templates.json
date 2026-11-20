@@ -1,6 +1,6 @@
 {
   "benefits_countdown": {
-    "en": "{plan_words}, {deadline_label} is the last day to use this year's dental benefits. That is {days_left} days from today, and on most plans unused benefits do not roll over into {next_plan_year}.\n\nOur office is open {open_days_left} more days before {deadline_label}. If a checkup or a cleaning keeps slipping down the list, call us at {phone} and we will help you see what your plan still covers.\n\nPlans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer."
+    "en": "{plan_words}, {deadline_subject} is the last day to use this year's dental benefits. That is {days_left} days from today, and on most plans unused benefits do not roll over {rollover_words}.\n\n{open_days_sentence}If a checkup or a cleaning keeps slipping down the list, call us at {phone} and we will help you see what your plan still covers.\n\nPlans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer."
   },
   "observance_ncdhm": {
     "en": "February is National Children's Dental Health Month, an American Dental Association observance.\n\nSmall habits do most of the work: brushing twice a day with fluoride toothpaste, cleaning between teeth once a day, water between meals, and a checkup on the calendar.\n\nIf your child is due for a visit, call us at {phone}. We love seeing kids who are a little nervous: we take it slow."

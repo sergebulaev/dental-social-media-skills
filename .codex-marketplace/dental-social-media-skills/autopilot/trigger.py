@@ -124,14 +124,21 @@ def countdown(profile: dict, today: dt.date, fixtures: Path | None = None, holid
     calendar_year = deadline.month == 12 and deadline.day == 31
     data = {
         "deadline": deadline.isoformat(), "deadline_label": _label(deadline),
-        "plan_year": str(deadline.year), "next_plan_year": str(deadline.year + 1),
+        "plan_year": str(deadline.year),
+        "next_plan_year": str(deadline.year + 1) if calendar_year else "the next plan year",
         "days_left": str(days_left), "open_days_left": str(open_left), "offset": str(offset),
         "today": today.isoformat(), "calendar_year_plan": "yes" if calendar_year else "no",
         "holidays_counted": "no" if notes else "yes",
     }
     plan_words = ("If your dental plan runs on the calendar year" if calendar_year
                   else f"If your dental plan year ends on {_label(deadline)}")
-    fields = {**data, "plan_words": plan_words}
+    rollover_words = f"into {deadline.year + 1}" if calendar_year else "into the next plan year"
+    open_days_sentence = (f"Our office is open {open_left} more day{'s' if open_left != 1 else ''} before "
+                          f"{_label(deadline)}. " if open_left > 0 else "")
+    deadline_subject = _label(deadline) if calendar_year else "that"
+    fields = {**data, "plan_words": plan_words, "rollover_words": rollover_words,
+              "open_days_sentence": open_days_sentence,
+              "deadline_subject": deadline_subject}
     return [{
         "id": f"benefits-{deadline.isoformat()}-d{offset}",
         "title": f"Benefits countdown: {days_left} days to {_label(deadline)}",
@@ -145,7 +152,7 @@ def countdown(profile: dict, today: dt.date, fixtures: Path | None = None, holid
                   "maximum, never name or hint at a patient."),
         "card": {"kind": "stat", "value": f"{days_left} days",
                  "label": f"until {_label(deadline)}, when calendar-year dental plans start over" if calendar_year
-                 else f"until {_label(deadline)}, the end of many of our patients' plan year",
+                 else f"until {_label(deadline)}, the end of your plan year",
                  "source": "check your own plan document"},
     }]
 

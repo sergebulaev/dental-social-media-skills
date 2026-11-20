@@ -1,6 +1,6 @@
 ---
 name: dental-social-media
-description: "Social media skills for dentists and dental practices: a monthly content calendar, posts with a HIPAA consent and ADA Code check (no painless, guaranteed, permanent or specialist claims), the Benefits Countdown for year-end dental benefits and dental health months, and Google and Yelp review replies that never confirm a patient. Business memory, Facebook and Instagram drafts in Publora, never published without your yes."
+description: "Social media skills for dentists and dental practices: a monthly content calendar, posts with a HIPAA consent and ADA Code check (no painless, guaranteed, permanent or specialist claims), the Benefits Countdown for year-end dental benefits and dental health months, and Google and Yelp review replies that never confirm a patient. Business memory, drafts in Publora, never published without your yes. Not for patient messages or clinical notes (use your practice software)."
 license: MIT
 ---
 

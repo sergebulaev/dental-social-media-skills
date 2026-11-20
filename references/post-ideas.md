@@ -140,7 +140,7 @@ Contents
 101. A school visit or health fair (no children's faces without a parent's authorization).
 102. A local sponsorship, disclosed as a sponsorship.
 103. Food drive or toothbrush drive in December.
-104. "Years in Madison": your own facts from facts.md (year started, languages, hours).
+104. "Years in <city>": your own facts from facts.md (year started, languages, hours).
 105. A review shared word for word, only with a consent.md HIPAA authorization covering this network.
 106. A thank-you to everyone who reviewed you this year, without quoting anyone.
 107. "What we changed this year because people asked": hours, reminders, payment options.

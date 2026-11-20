@@ -51,7 +51,7 @@ intake form may not meet them.
 
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
-| HIPAA-PATIENT-ID | block | No patient name, handle, spotlight or story without an authorization recorded in `consent.md` | "Painless implants guaranteed! Thanks @jane.doe for trusting us with your root canal" | "A question we hear a lot: does a root canal hurt? Here's what actually happens." |
+| HIPAA-PATIENT-ID | block | No patient name, handle, spotlight or story without an authorization recorded in `consent.md` ("Thanks, Tom, for trusting us with your implants", "Sarah finished her braces today!", "Meet Jake, who just got his new crown", "the Garcia family") | "Painless implants guaranteed! Thanks @jane.doe for trusting us with your root canal" | "A question we hear a lot: does a root canal hurt? Here's what actually happens." |
 | HIPAA-TESTIMONIAL | block | A patient's review or testimonial is reposted only with an authorization, quoted word for word | "A 5-star review from Kim: 'The team was so kind'" (no entry) | the same quote, with entry C-002 covering this network, ending "Shared with their written permission." |
 
 The consent ledger (`consent.md` in memory): one entry per asset or person,
@@ -60,7 +60,10 @@ with `agreed` (HIPAA authorization signed, not a staff photo release),
 network outside the scope: the post does not use it.** With a valid entry
 the writer ends the post with "Shared with their written permission." (for a
 child, "Shared with a parent's written permission."); the check looks for
-that line, so it is never added without a valid entry.
+that line, so it is never added without a valid entry: the writer looks the
+entry up first (agreed, not expired, this network in scope), and
+`scripts/check_post.py` also checks that a post carrying the line has a
+matching `consent.md` entry for the platform.
 
 OCR precedent outside dentistry: a physical therapy practice (Complete P.T.)
 posted patient testimonials with names and photos without authorization;
@@ -72,6 +75,12 @@ year and amount are **not verified** here and not quoted.
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
 | REVIEW-REPLY-PHI | block | A public reply never confirms the reviewer is or was a patient and never mentions a visit, appointment, treatment, procedure, records, bill, insurance or anything from the review | "We're sorry your visit was frustrating; our records show you arrived late." | "Thank you for taking the time to share this. We take every concern seriously and would like to talk it through. Please call our office manager, Lena, at (608) 555-0182." |
+| REVIEW-REPLY-CARE | block | Checked with `--platform review_reply` (every reply the skill drafts): no care word at all, even in a kind reply. Patient, visit, appointment, the wait, minutes, the front desk, billing, insurance, any service or body part (crown, cleaning, gums, tooth, smile), "your case", "your new ...", "next visit", "see you soon", "Dr." plus a name, "remembers you", "last Tuesday", the reviewer's name | "Thank you so much for the kind words, Jane! We are so glad your new crown feels great. See you at your next cleaning!" | "Thank you for the kind words. It means a lot to our whole team." |
+
+REVIEW-REPLY-PHI runs on any text that reads like a reply (feedback,
+sorry, apology words); REVIEW-REPLY-CARE runs only on replies checked as
+`review_reply`, where it needs no complaint word, so a warm reply to a
+5-star review is held to the same rule as an answer to a 1-star one.
 
 A patient who posts about themselves does not give the practice permission
 to discuss them (45 CFR 164.502(a)). HHS Office for Civil Rights settled
@@ -96,7 +105,7 @@ can confirm a patient without any listed word.
 
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
-| BEFORE-AFTER | block | A before and after needs the authorization line and a line that results vary | "Before and after: Mia's smile makeover" | the photos covered by a `consent.md` entry, "Results vary. Shared with their written permission." |
+| BEFORE-AFTER | block | A before and after (with photos, a smile, results, a case or a name nearby; "brush before and after practice" is not one) needs the authorization line and a line that results vary | "Before and after: Mia's smile makeover" | the photos covered by a `consent.md` entry, "Results vary. Shared with their written permission." |
 
 A before and after is a patient's mouth plus a promise of a result: 45 CFR
 164.508 for the photo; ADA Code 5.F.2(c) ("an unjustified expectation about
@@ -116,7 +125,7 @@ claims to rest on competent and reliable scientific evidence.
 |---|---|---|---|---|
 | CLAIM-PAINLESS | block | No "painless", "pain-free", "won't feel a thing" | "Pain-free cleanings for everyone" | "Tell us if you're nervous: we numb, we go slow, we stop when you raise a hand." |
 | CLAIM-GUARANTEE | block | No guaranteed result, "100% success" | "Implants guaranteed" | "Here's what an implant involves and how we follow up." |
-| CLAIM-PERMANENT | block | No "permanent", "lasts forever", "lifetime smile" (the anatomy term "permanent teeth" is fine) | "A permanent fix for missing teeth" | "With good care, a crown can serve for years; here's how to help it." |
+| CLAIM-PERMANENT | block | No "permanent", "lasts forever", "lifetime smile" (the anatomy terms "permanent teeth", "adult (permanent) teeth", "permanent ones" are fine) | "A permanent fix for missing teeth" | "With good care, a crown can serve for years; here's how to help it." |
 | CLAIM-SUPERIOR | flag | "Best dentist in town", "#1 dental office", "most advanced" need proof shown in the post | "Best dentist in town!" | a specific fact from `facts.md`: "3D (CBCT) imaging in the office since 2024" |
 
 ## Specialist wording (ADA 5.H, 5.I)
@@ -138,7 +147,7 @@ anything that expresses or implies specialization.
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| SPECIALIST-CLAIM | flag | "specialist", "specializing in", "board-certified", "practice limited to" | "We specialize in implants" (general dentist) | "We place implants." plus the provider statement |
+| SPECIALIST-CLAIM | flag | "specialist", "specializing in", "board-certified", "practice limited to", and implied specialty: "cosmetic dentist", "implant expert", "implantologist" (ADA 5.I) | "We specialize in implants" (general dentist) | "We place implants." plus the provider statement |
 | SPECIALTY-NOT-RECOGNIZED | block | Specialist in an area that is not a recognized specialty (cosmetic, implants, sedation, TMJ, holistic, family...) | "Dr. Okafor is Maple Grove's implant specialist" | "Dr. Okafor places implants. Dr. Maya Okafor, DDS, is a general dentist." |
 | GENERAL-DENTIST-SERVICES | fix | A post announcing implants, root canals, aligners, braces, extractions, gum treatment, veneers, crowns, dentures, sedation... carries the profile's `provider_statement` | "Now offering same-day crowns!" | appended: "Dr. Maya Okafor, DDS, is a general dentist." |
 
@@ -197,7 +206,7 @@ by one.
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| BENEFITS-RESET-HEDGE | fix | A benefits deadline is never stated as true for every plan | "Your dental benefits reset Dec 31. Use it or lose it!" | "If your dental plan runs on the calendar year, ..." and the appended line "Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer." |
+| BENEFITS-RESET-HEDGE | fix | A benefits deadline is never stated as true for every plan | "Your dental benefits reset Dec 31. Use it or lose it!", "Don't let your benefits go to waste. Book before Dec 31!" | "If your dental plan runs on the calendar year, ..." and the appended line "Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer." |
 
 What is supported: ADA MouthHealthy ("Use Dental Insurance Before the End of
 the Year", read 2026-11-19) says "Many insurance companies have a benefit

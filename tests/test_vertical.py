@@ -231,5 +231,94 @@ class Trigger(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)\ball (dental )?plans\b")
 
 
+class ReviewFindings(unittest.TestCase):
+    """Independent review 2026-11-19: each case the review named."""
+
+    def test_reply_care_words_fail_without_complaint_words(self):
+        for text in ("Thank you so much for the kind words, Jane! We are so glad your new crown feels great. "
+                     "See you at your next cleaning!",
+                     "Thanks for the 5 stars! Dr. Okafor loved working on your smile.",
+                     "We're sorry the crown came off; please call us.",
+                     "Hi Karen, Dr. Okafor remembers your case.",
+                     "Sorry for the wait last Tuesday, please call us.",
+                     "Thank you. We will look at our protocol for your gums."):
+            rep = compliance.check(text, profile=PROFILE, platform="review_reply")
+            self.assertEqual(rep.verdict, "FAIL", text)
+            self.assertIn("REVIEW-REPLY-CARE", ids(rep), text)
+
+    def test_safe_replies_pass_as_review_reply(self):
+        for text in ("Thank you for taking the time to share this. We take every concern seriously and would like "
+                     "to talk it through with you directly. Please call our office manager, Lena, at (608) "
+                     "555-0182.\n\nThe Maple Grove team",
+                     "Thank you for the kind words. It means a lot to our whole team."):
+            rep = compliance.check(text, profile=PROFILE, platform="review_reply")
+            self.assertEqual(rep.verdict, "PASS", rep.summary())
+
+    def test_reply_rule_stays_off_ordinary_posts(self):
+        text = "A checkup or a cleaning keeps slipping? Call us. Dr. Maya Okafor, DDS, is a general dentist."
+        self.assertNotIn("REVIEW-REPLY-CARE", ids(compliance.check(text, profile=PROFILE, platform="facebook")))
+
+    def test_more_patient_names(self):
+        for text in ("Thank you Mrs. Lopez for trusting us with your smile.",
+                     "Thanks, Tom, for trusting us with your implants.",
+                     "Sarah finished her braces today!",
+                     "Meet Jake, who just got his new crown.",
+                     "We loved seeing the Garcia family for their cleanings"):
+            self.assertIn("HIPAA-PATIENT-ID", ids(compliance.check(text, profile=PROFILE)), text)
+        self.assertIn("HIPAA-TESTIMONIAL",
+                      ids(compliance.check("Five stars from Linda: the best visit ever.", profile=PROFILE)))
+
+    def test_consent_line_is_written_only_after_the_entry_check(self):
+        writer = (ROOT / "skills" / "dental-post-writer" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Only after steps 1 and 2 found a valid entry", writer)
+
+    def test_amazon_card_referral(self):
+        self.assertIn("FEE-SPLIT-INFLUENCER",
+                      ids(compliance.check("Refer a friend and get a $50 Amazon card.", profile=PROFILE)))
+
+    def test_false_positives_gone(self):
+        cases = {"Brush before and after sports practice.": "BEFORE-AFTER",
+                 "Our hours change before and after the holidays.": "BEFORE-AFTER",
+                 "Kids get their adult (permanent) teeth later.": "CLAIM-PERMANENT",
+                 "Baby teeth hold space for permanent ones.": "CLAIM-PERMANENT",
+                 "Thank you Priya for your smile every morning at the front desk": "HIPAA-PATIENT-ID",
+                 "What our patients say matters to us. Leave us a review!": "HIPAA-TESTIMONIAL"}
+        for text, rid in cases.items():
+            self.assertNotIn(rid, ids(compliance.check(text, profile=PROFILE, platform="facebook")), text)
+        self.assertIn("BEFORE-AFTER", ids(compliance.check("Before and after: whitening results",
+                                                           profile=PROFILE)))
+
+    def test_implied_specialty_flagged(self):
+        for text in ("Dr. Okafor is a cosmetic dentist and implant expert.", "Ask our implantologist."):
+            self.assertIn("SPECIALIST-CLAIM", ids(compliance.check(text, profile=PROFILE)), text)
+
+    def test_waste_benefits_gets_hedge(self):
+        rep = compliance.autofix("Don't let your benefits go to waste. Book before Dec 31!", profile=PROFILE)
+        self.assertIn("BENEFITS-RESET-HEDGE", " ".join(rep.applied))
+        self.assertIn("Plans differ", rep.text)
+
+    def test_non_calendar_plan_year(self):
+        import datetime as dt
+        t = trigger()
+        prof = {"benefits_deadline": "06-30", "open_days": "Mon", "closed_dates": "2027-06-28"}
+        ev = t.countdown(prof, dt.date(2027, 6, 23), holidays_file=FIX / "feeds" / holidays.FIXTURE)[0]
+        tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text())["benefits_countdown"]["en"]
+        text = tpl.format_map({"phone": "(608) 555-0182", **ev["fields"]})
+        self.assertIn("into the next plan year", text)
+        self.assertNotIn("2028", text)
+        self.assertNotIn("open 0", text)
+        self.assertNotIn("Our office is open", text)
+        self.assertIn("the end of your plan year", ev["card"]["label"])
+        rep = compliance.autofix(text, profile=PROFILE)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+
+    def test_root_description_has_not_for(self):
+        root = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertRegex(root.split("---")[1], r"Not for [^.]+\(use ")
+
+    def test_post_ideas_have_no_fixture_city(self):
+        self.assertNotIn("Madison", (ROOT / "references" / "post-ideas.md").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
