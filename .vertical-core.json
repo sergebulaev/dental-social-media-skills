@@ -1,5 +1,5 @@
 {
- "core_commit": "3f1fc1e",
+ "core_commit": "c24a423",
  "vertical": "dental",
  "note": "Written by vertical-skills-core/generator. Shared and generated files are listed with their hashes; do not edit them here.",
  "files": {
@@ -45,7 +45,7 @@
   "memory.example/facts.md": "5830a252fc2f43cca3f81acab9d6f8f24d0bc4bdfe64b5b1b886c7392bc9097a",
   "memory.example/ideas.md": "9c5966140c47533a3c478fba7c8c3124917f708d9127113c6cfc0e2eebdcfd2c",
   "memory.example/lessons.md": "731ee82505d24d51b6dedd412fd921d999266ce89f1f56ba4097284a511f35b0",
-  "memory.example/profile.md": "938037ac1e539cc6a280abb8bfb1fa11275c53982b5708ea9ec6a28ccf8ce4af",
+  "memory.example/profile.md": "1c901aebcc3420875a3044c94f2948f9ab54fc80459e07bd136a61748c7c33df",
   "memory.example/rules.md": "ead4609845b78fd8a716a0394584820e977a7320fbf4fede92808ccfe3fea083",
   "memory.example/voice.md": "45dea65772429952ac48d06765b6e4f3c22922291e5b9d0cbacd495a7e63387d",
   "references/autopilot.md": "5436ab2cc52f361ffffff78d1dae559387b25ad7b36d91bb5f95e39f4b88a8ae",
