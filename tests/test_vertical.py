@@ -8,6 +8,7 @@ never confirm a patient; a general dentist's "specialist" claim is flagged.
 """
 from __future__ import annotations
 
+import datetime as dt
 import importlib.util
 import json
 import sys
@@ -208,16 +209,55 @@ class Trigger(unittest.TestCase):
         self.assertEqual(self.ev("2026-12-02")[0]["id"], "benefits-2026-12-31-d30")
         self.assertEqual(self.ev("2026-12-05"), [])  # past the grace days, before d14
 
+    def test_default_cadence_calendar_year(self):
+        # Decision 2026-11-23: every 2 weeks from Oct 1 through November, weekly in December.
+        dates = [d.isoformat() for d in self.t.schedule(dt.date(2026, 12, 31))]
+        self.assertEqual(dates, ["2026-10-01", "2026-10-15", "2026-10-29", "2026-11-12", "2026-11-26",
+                                 "2026-12-01", "2026-12-08", "2026-12-15", "2026-12-22", "2026-12-29"])
+        prof = {k: v for k, v in CONFIG["profile"].items() if k != "countdown_offsets"}
+        fired = []
+        d = dt.date(2026, 9, 1)
+        while d <= dt.date(2026, 12, 31):
+            evs = [e for e in self.t.countdown(prof, d, FIX / "feeds") if e["id"].startswith("benefits-")]
+            if evs and (not fired or fired[-1][1] != evs[0]["id"]):
+                fired.append((d.isoformat(), evs[0]["id"]))
+            d += dt.timedelta(days=1)
+        self.assertEqual([x[0] for x in fired], dates)  # a daily run drafts each date once, on the day
+        self.assertEqual(fired[0][1], "benefits-2026-12-31-d91")
+        self.assertEqual(fired[-1][1], "benefits-2026-12-31-d2")
+        self.assertEqual(self.t.countdown(prof, dt.date(2026, 9, 30), FIX / "feeds"), [])
+
+    def test_default_cadence_other_plan_years(self):
+        def iso(deadline):
+            return [d.isoformat() for d in self.t.schedule(deadline)]
+        self.assertEqual(iso(dt.date(2027, 6, 30)), ["2027-04-01", "2027-04-15", "2027-04-29", "2027-05-13",
+                                                     "2027-05-27", "2027-06-01", "2027-06-08", "2027-06-15",
+                                                     "2027-06-22", "2027-06-29"])
+        sep = self.t.schedule(dt.date(2027, 9, 15))
+        self.assertEqual((sep[0], sep[-1]), (dt.date(2027, 6, 16), dt.date(2027, 9, 13)))
+        gaps = [(b - a).days for a, b in zip(sep, sep[1:])]
+        self.assertTrue(all(g <= 14 for g in gaps) and gaps[-3:] == [7, 7, 7], gaps)
+        ev = self.t.countdown({"benefits_deadline": "06-30"}, dt.date(2027, 4, 1), FIX / "feeds")
+        self.assertEqual(ev[0]["id"], "benefits-2027-06-30-d90")
+        self.assertEqual(ev[0]["data"]["calendar_year_plan"], "no")
+
+    def test_profile_offsets_still_override(self):
+        prof = {"countdown_offsets": "45, 30, 14, 7"}
+        self.assertEqual(self.t.countdown(prof, dt.date(2026, 11, 16), FIX / "feeds")[0]["id"],
+                         "benefits-2026-12-31-d45")
+        self.assertEqual(self.t.countdown(prof, dt.date(2026, 10, 1), FIX / "feeds"), [])
+
     def test_observances(self):
         self.assertEqual([e["id"] for e in self.ev("2027-02-01")], ["ncdhm-2027"])
-        self.assertEqual([e["id"] for e in self.ev("2026-10-01")], ["ndhm-2026"])
+        self.assertEqual([e["id"] for e in self.ev("2026-10-01")], ["benefits-2026-12-31-d91", "ndhm-2026"])
         self.assertEqual([e["id"] for e in self.ev("2026-10-24")], ["halloween-2026"])
         self.assertEqual([e["id"] for e in self.ev("2026-08-24")], ["mouthguards-2026"])
 
     def test_templates_pass_the_check(self):
         templates = json.loads((ROOT / "autopilot" / "templates.json").read_text(encoding="utf-8"))
         prof = {**PROFILE, **CONFIG["profile"]}
-        for day in ("2026-12-01", "2027-02-01", "2026-10-01", "2026-10-24", "2026-08-24"):
+        for day in ("2026-12-01", "2027-02-01", "2026-10-01", "2026-10-24", "2026-08-24", "2026-11-26",
+                    "2026-12-29"):
             for ev in self.ev(day):
                 text = templates[ev["template"]]["en"].format_map({**prof, **ev["fields"]})
                 rep = compliance.autofix(text, profile=prof)

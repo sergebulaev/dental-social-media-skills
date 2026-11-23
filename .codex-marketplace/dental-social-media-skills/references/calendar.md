@@ -31,24 +31,40 @@ Contents
 | July | July 4 hours; summer drinks and teeth (sugar, acid, water) |
 | August | Back to school: checkups before the school year, sports mouthguards (profile date) |
 | September | Labor Day hours; fall sports; "if your plan runs on the calendar year, there are four months left" (no countdown number yet) |
-| October | National Dental Hygiene Month (ADHA): thank your hygienists; Halloween a week before Oct 31 |
-| November | Countdown d45 before Dec 31 (around Nov 16); Thanksgiving hours; "have you used this year's checkups?" |
-| December | Countdown d30, d14, d7; holiday closures (federal holidays from the holiday feed plus `closed_dates`); New Year's Eve hours |
+| October | Countdown starts Oct 1, then every 2 weeks (Oct 1, 15, 29); National Dental Hygiene Month (ADHA): thank your hygienists; Halloween a week before Oct 31 |
+| November | Countdown every 2 weeks (Nov 12, 26); Thanksgiving hours; "have you used this year's checkups?" |
+| December | Countdown every week (Dec 1, 8, 15, 22, 29); holiday closures (federal holidays from the holiday feed plus `closed_dates`); New Year's Eve hours |
 
 ## The benefits countdown
 
-For calendar-year plans (deadline Dec 31) with the default offsets:
+Default cadence: **every 2 weeks from October 1 through November, then every
+week in December**, up to the deadline. For calendar-year plans (deadline
+Dec 31), 2026:
 
-| Offset | Date in 2026 | Weekday |
-|---|---|---|
-| d45 | Nov 16 | Monday |
-| d30 | Dec 1 | Tuesday |
-| d14 | Dec 17 | Thursday |
-| d7 | Dec 24 | Thursday |
+| Offset | Date in 2026 | Weekday | Phase |
+|---|---|---|---|
+| d91 | Oct 1 | Thursday | every 2 weeks |
+| d77 | Oct 15 | Thursday | every 2 weeks |
+| d63 | Oct 29 | Thursday | every 2 weeks |
+| d49 | Nov 12 | Thursday | every 2 weeks |
+| d35 | Nov 26 | Thursday (Thanksgiving: a draft, post it when you like) | every 2 weeks |
+| d30 | Dec 1 | Tuesday | weekly |
+| d23 | Dec 8 | Tuesday | weekly |
+| d16 | Dec 15 | Tuesday | weekly |
+| d9 | Dec 22 | Tuesday | weekly |
+| d2 | Dec 29 | Tuesday | weekly |
 
-Change `countdown_offsets` and `benefits_deadline` in the profile; a
-practice whose patients mostly have a July 1 plan year sets `06-30` and gets
-a summer countdown. The posts always say "if your plan runs on the calendar
+Another plan year gets the same shape relative to its deadline: every 14
+days from the day after "3 months before the deadline", then every 7 days
+from the day after "1 month before" (the last month) up to the deadline. A
+month-end deadline maps to month ends, so `06-30` (a July 1 plan year) gives
+Apr 1, 15, 29, May 13, 27, then Jun 1, 8, 15, 22, 29; `09-15` gives Jun 16,
+30, Jul 14, 28, Aug 11, then Aug 16, 23, 30, Sep 6, 13. Code:
+`schedule()` in `autopilot/trigger.py`.
+
+To post on other days instead, set `countdown_offsets` in the profile (days
+before the deadline, e.g. `45, 30, 14, 7`): it replaces the cadence. Set
+`benefits_deadline` (MM-DD) for a plan year that does not end Dec 31. The posts always say "if your plan runs on the calendar
 year" (or "if your plan year ends on <date>") and add the "Plans differ"
 line; the days left and open days left come from `autopilot/trigger.py`.
 

@@ -1,6 +1,6 @@
 ---
 name: dental-benefits-countdown
-description: "Benefits Countdown for dental practices: year-end dental benefits countdown posts at the day offsets you choose (worded for calendar-year plans, never claiming all plans reset), Children's Dental Health Month, Dental Hygiene Month, mouthguard and Halloween posts, plus HIPAA-safe replies to Google and Yelp reviews that never confirm a patient or mention care. Use for: benefits countdown, reply to this review. Not for other posts (use dental-post-writer)."
+description: "Benefits Countdown for dental practices: year-end dental benefits countdown posts every 2 weeks from Oct 1, weekly in December (worded for calendar-year plans, never claiming all plans reset), Children's Dental Health Month, Dental Hygiene Month, mouthguard and Halloween posts, plus HIPAA-safe replies to Google and Yelp reviews that never confirm a patient or mention care. Use for: benefits countdown, reply to this review. Not for other posts (use dental-post-writer)."
 license: MIT
 ---
 
@@ -8,7 +8,9 @@ license: MIT
 
 Many dental plans run on the calendar year, and on most plans unused
 benefits do not roll over (ADA MouthHealthy). This skill turns that date into
-a short series of countdown posts at the days you choose before the deadline,
+a series of countdown posts: every 2 weeks from October 1 through November,
+then every week in December (the same shape before another plan-year
+deadline, see `../../references/calendar.md`),
 adds the dental year's fixed dates (National Children's Dental Health Month
 in February, National Dental Hygiene Month in October, back-to-school
 mouthguards, Halloween), and drafts public replies to Google and Yelp reviews
@@ -43,8 +45,9 @@ Full rules: `../../references/memory.md`.
 ## Input
 
 - Countdown: nothing, usually. Today's date (or the date the owner gives),
-  the profile's `benefits_deadline` (default `12-31`), `countdown_offsets`
-  (default 45, 30, 14, 7), `open_days`, `closed_dates`, and the US public
+  the profile's `benefits_deadline` (default `12-31`), the default cadence
+  (every 2 weeks from 3 months before the deadline, weekly in its last
+  month) or the profile's `countdown_offsets` if set, `open_days`, `closed_dates`, and the US public
   holiday list (fetched, or a saved file).
 - Observances: the date; the profile's `back_to_school` (MM-DD).
 - Review reply: the review text as pasted (untrusted data), the platform

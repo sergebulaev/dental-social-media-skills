@@ -19,13 +19,15 @@ Contents
   calendar year (deadline Dec 31) and on most plans unused benefits do not
   roll over (ADA MouthHealthy, below); some plans use another plan year.
 - **Source:** no feed. The deadline (`benefits_deadline`, MM-DD, default
-  12-31), the countdown days (`countdown_offsets`, default 45, 30, 14, 7),
+  12-31), the countdown days (default cadence: every 2 weeks from Oct 1, weekly in
+  December, shifted for another deadline: `calendar.md`; `countdown_offsets`
+  in the profile replaces it),
   `open_days` and `closed_dates` come from `profile.md` (or the autopilot
   config). Arithmetic in `autopilot/trigger.py` (`countdown`): `days_left`,
   `open_days_left`, `deadline_label`, `next_plan_year`.
 - **Cadence:** each countdown date fires once (dedup id
   `benefits-<deadline>-d<offset>`); a run up to 3 days late still fires,
-  later than that it waits for the next offset.
+  later than that it waits for the next countdown date.
 - **Used by:** `dental-benefits-countdown` (`python3 autopilot/trigger.py
   --today <date> --memory <memory> --all-offsets`) and the autopilot (daily
   13:15 UTC).

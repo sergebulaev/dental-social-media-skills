@@ -60,8 +60,10 @@ Full rules: `../../references/memory.md`.
 4. **Data hooks.** From `../../references/sources.md`, list which feeds will
    produce posts this month and on which days. The countdown dates come from
    `dental-benefits-countdown` (`autopilot/trigger.py` with the profile's
-   `benefits_deadline` and `countdown_offsets`; in November and December
-   that is usually d45, d30, d14 and d7 before Dec 31); plan the slot, not the
+   `benefits_deadline`; by default every 2 weeks from Oct 1 through
+   November and every week in December for a Dec 31 deadline, the same
+   shape before another deadline, unless the profile sets
+   `countdown_offsets`); plan the slot, not the
    numbers. Never put a number in the plan that you have not computed or
    fetched: write "countdown, days left from the trigger", not a guessed count.
    Plans that do not run on the calendar year: ask the owner which plan-year
@@ -84,7 +86,7 @@ One message, numbered, skippable questions:
 2. General practice, or a specialty recognized by the National Commission (which one)? This decides whether "specialist" may ever appear.
 3. City, state and the ZIP codes you serve; the office phone and website.
 4. Days the office is open, and closures you already know for the holidays.
-5. Most of your patients' dental plans: calendar year (ends Dec 31) or another plan year? Which days before the deadline should the countdown post (default 45, 30, 14, 7)?
+5. Most of your patients' dental plans: calendar year (ends Dec 31) or another plan year? The countdown posts every 2 weeks from 3 months before the deadline (Oct 1 for Dec 31) and every week in the last month; want other days instead?
 6. Who answers reviews offline (a name or a role, and a phone or email), for review replies.
 7. Networks you use (Facebook, Instagram, Google Business Profile...) and how often you want to post.
 8. Who you want to reach: families, kids and parents, adults putting off care, seniors, cosmetic patients.

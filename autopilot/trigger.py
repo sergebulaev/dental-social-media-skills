@@ -6,11 +6,16 @@ Contract (autopilot/watch.py): events(config, fixtures, today) -> list of
 Two kinds of events, both keyed by date so a run that repeats (or a cron that
 fires every day) drafts each one once:
 
-- Benefits countdown: N days before the plan-year deadline (default Dec 31,
-  for calendar-year plans) at the offsets in the profile (default 45, 30, 14,
-  7). Id: `benefits-<deadline>-d<offset>`. Only the most recently crossed
-  offset fires, and only within GRACE_DAYS of its date, so a missed run never
-  produces a stale "45 days left" post on day 40.
+- Benefits countdown to the plan-year deadline (default Dec 31, for
+  calendar-year plans). Default cadence (`schedule`): every 14 days from the
+  day after "3 months before the deadline" (Oct 1 for Dec 31: Oct 1, 15, 29,
+  Nov 12, 26), then every 7 days in the last month (Dec 1, 8, 15, 22, 29).
+  Another deadline gets the same shape: Jun 30 gives Apr 1 ... then Jun 1, 8,
+  15, 22, 29. A profile `countdown_offsets` (days before the deadline, e.g.
+  "45, 30, 14, 7") replaces the cadence. Id: `benefits-<deadline>-d<offset>`,
+  offset = days before the deadline. Only the most recent countdown date
+  fires, and only within GRACE_DAYS of it, so a missed run never produces a
+  stale "91 days left" post on day 85.
 - Observances: National Children's Dental Health Month (Feb 1), National
   Dental Hygiene Month (Oct 1), back-to-school mouthguards (profile date,
   default Aug 1), Halloween (7 days before Oct 31). Id: `<kind>-<year>`.
@@ -27,6 +32,7 @@ CLI, for the skill (same numbers as the autopilot):
 from __future__ import annotations
 
 import argparse
+import calendar
 import datetime as dt
 import json
 import sys
@@ -37,7 +43,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib.feeds import holidays  # noqa: E402
 
 GRACE_DAYS = 3
-DEFAULT_OFFSETS = [45, 30, 14, 7]
+BIWEEKLY_DAYS = 14   # from 3 months before the deadline until its last month
+WEEKLY_DAYS = 7      # in the last month before the deadline
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
@@ -105,11 +112,48 @@ def _deadline(profile: dict, today: dt.date) -> dt.date:
     return d if d >= today else _mmdd(profile.get("benefits_deadline"), today.year + 1, "12-31")
 
 
+def _months_before(d: dt.date, months: int) -> dt.date:
+    """Same day `months` earlier; a month-end deadline maps to a month end
+    (Dec 31 -> Sep 30, Jun 30 -> Mar 31); a day the month lacks is clamped."""
+    y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
+    m += 1
+    last = calendar.monthrange(y, m)[1]
+    month_end = d.day == calendar.monthrange(d.year, d.month)[1]
+    return dt.date(y, m, last if month_end else min(d.day, last))
+
+
+def schedule(deadline: dt.date) -> list[dt.date]:
+    """Default countdown dates: every 14 days from the day after "3 months
+    before" the deadline, then every 7 days from the day after "1 month
+    before" (the last month) up to the deadline. For Dec 31: Oct 1, 15, 29,
+    Nov 12, 26, Dec 1, 8, 15, 22, 29."""
+    start = _months_before(deadline, 3) + dt.timedelta(days=1)
+    last_month = _months_before(deadline, 1) + dt.timedelta(days=1)
+    dates, d = [], start
+    while d < last_month:
+        dates.append(d)
+        d += dt.timedelta(days=BIWEEKLY_DAYS)
+    d = last_month
+    while d <= deadline:
+        dates.append(d)
+        d += dt.timedelta(days=WEEKLY_DAYS)
+    return dates
+
+
+def offsets_for(profile: dict, deadline: dt.date) -> list[int]:
+    """Days before the deadline to post, largest first: the profile's
+    countdown_offsets when set, else the default cadence (`schedule`)."""
+    custom = {int(x) for x in _list(profile.get("countdown_offsets"), [])
+              if str(x).isdigit() and 0 < int(x) <= 120}
+    if custom:
+        return sorted(custom, reverse=True)
+    return [(deadline - d).days for d in schedule(deadline)]
+
+
 def countdown(profile: dict, today: dt.date, fixtures: Path | None = None, holidays_file: Path | None = None,
               all_offsets: bool = False) -> list[dict]:
     deadline = _deadline(profile, today)
-    offsets = sorted({int(x) for x in _list(profile.get("countdown_offsets"), DEFAULT_OFFSETS)
-                      if str(x).isdigit() and 0 < int(x) <= 120}, reverse=True)
+    offsets = offsets_for(profile, deadline)
     days_left = (deadline - today).days
     crossed = [o for o in offsets if deadline - dt.timedelta(days=o) <= today]
     if not crossed:

@@ -19,10 +19,10 @@ Contents
 
 ## Benefits and the calendar (1-18)
 
-1. Countdown d45: "If your dental plan runs on the calendar year, Dec 31 is <days_left> days away." (trigger)
-2. Countdown d30, with the open days left: "We're open <open_days_left> more days before Dec 31." (trigger)
-3. Countdown d14: the two-week reminder, one line and the phone number. (trigger)
-4. Countdown d7: "Last week of the year: here's how to check what your plan still covers." (trigger)
+1. Countdown Oct 1 (d91), the first of the series: "If your dental plan runs on the calendar year, Dec 31 is <days_left> days away." (trigger)
+2. Countdown Dec 1 (d30), with the open days left: "We're open <open_days_left> more days before Dec 31." (trigger)
+3. Countdown, a November date (every 2 weeks): the two-week reminder, one line and the phone number. (trigger)
+4. Countdown Dec 29 (d2): "Last days of the year: here's how to check what your plan still covers." (trigger)
 5. "Calendar year or plan year? Three places to check your plan's dates." (plan document, HR portal, the phone line on the card)
 6. January: "If your plan runs on the calendar year, your new year of benefits just started."
 7. "What 'annual maximum' means, in one paragraph, without a dollar figure."

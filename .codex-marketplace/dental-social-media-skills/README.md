@@ -16,7 +16,8 @@ authorization in your consent ledger) and the **ADA Code** (no
 "painless", "guaranteed", "permanent" or "specialist" claims a general
 dentist cannot make), and the **Benefits Countdown**: many dental plans run
 on the calendar year and on most plans unused benefits do not roll over, so the skill
-drafts countdown posts at the days you choose before Dec 31, plus
+drafts countdown posts every 2 weeks from October 1 and every week in
+December before Dec 31, plus
 Children's Dental Health Month, Dental Hygiene Month, mouthguard and
 Halloween posts, and **HIPAA-safe replies to Google and Yelp reviews** that
 never confirm the reviewer is a patient. Posts land as drafts in
@@ -48,7 +49,7 @@ post ideas included: 100+ of them.
 |---|---|---|
 | `dental-content-planner` | First run: a short interview about your dental practice (saved as memory). Then a month plan: dated hooks, data posts, evergreen ideas, network and format per post | "Plan my posts for next month" |
 | `dental-post-writer` | A post per network in your voice, the HIPAA and ADA Code check with every fix shown, a data card or your photo, a draft in Publora | "Write a post about why kids need a sports mouthguard" |
-| `dental-benefits-countdown` | **Benefits Countdown.** Many dental plans run on the calendar year, and on most plans unused benefits do not roll over. The skill counts down to Dec 31 at the offsets you choose, adds Children's Dental Health Month, Dental Hygiene Month, mouthguard and Halloween posts, and drafts public replies to Google and Yelp reviews that never confirm the reviewer is a patient. | "Write the year-end benefits countdown post" |
+| `dental-benefits-countdown` | **Benefits Countdown.** Many dental plans run on the calendar year, and on most plans unused benefits do not roll over. The skill counts down to Dec 31 every 2 weeks from October 1 and every week in December, adds Children's Dental Health Month, Dental Hygiene Month, mouthguard and Halloween posts, and drafts public replies to Google and Yelp reviews that never confirm the reviewer is a patient. | "Write the year-end benefits countdown post" |
 
 ## Start in Claude Desktop (no coding)
 
