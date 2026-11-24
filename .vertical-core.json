@@ -1,10 +1,10 @@
 {
- "core_commit": "c24a423",
+ "core_commit": "954fdb6",
  "vertical": "dental",
  "note": "Written by vertical-skills-core/generator. Shared and generated files are listed with their hashes; do not edit them here.",
  "files": {
   ".agents/plugins/marketplace.json": "46b1556e5cbefa3ec3c585f9f480f1a0ae281cdec7096d1c87af8fd5e5a6a218",
-  ".claude-plugin/marketplace.json": "ab2fe0d1437671e35af825a46a904cd05f66a2c1bdb77122d840497224fc42ba",
+  ".claude-plugin/marketplace.json": "381b255044fc47f7766eecad70fae502ccf397f0c411442f98ca64ad5a298f6c",
   ".claude-plugin/plugin.json": "dd861f2239afab7db3c6a6144a7b68b4a11972feb331f50b14bf28b391803042",
   ".codex-plugin/plugin.json": "41aacf99a2e1fc3491f11b4fc7b8575364085fcfa201cfd2dbbb9657ae498bfb",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",
