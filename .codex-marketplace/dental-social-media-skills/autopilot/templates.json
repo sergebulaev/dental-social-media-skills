@@ -1,17 +1,63 @@
 {
   "benefits_countdown": {
-    "en": "{plan_words}, {deadline_subject} is the last day to use this year's dental benefits. That is {days_left} days from today, and on most plans unused benefits do not roll over {rollover_words}.\n\n{open_days_sentence}If a checkup or a cleaning keeps slipping down the list, call us at {phone} and we will help you see what your plan still covers.\n\nPlans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer."
+    "en": "{plan_words}, {deadline_subject} is the last day to use this year's dental benefits. That is {days_left} days from today, and on most plans unused benefits do not roll over {rollover_words}.\n\n{open_days_sentence}If a checkup or a cleaning keeps slipping down the list, call us at {phone} and we will help you see what your plan still covers.\n\nPlans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer.",
+    "short": {
+      "en": "{plan_words}, {deadline_subject} is the last day to use this year's dental benefits: {days_left} days from today."
+    },
+    "cta": {
+      "en": "Call us at {phone}."
+    },
+    "must": [
+      "{deadline_subject}",
+      "{days_left} days"
+    ]
   },
   "observance_ncdhm": {
-    "en": "February is National Children's Dental Health Month, an American Dental Association observance.\n\nSmall habits do most of the work: brushing twice a day with fluoride toothpaste, cleaning between teeth once a day, water between meals, and a checkup on the calendar.\n\nIf your child is due for a visit, call us at {phone}. We love seeing kids who are a little nervous: we take it slow."
+    "en": "February is National Children's Dental Health Month, an American Dental Association observance.\n\nSmall habits do most of the work: brushing twice a day with fluoride toothpaste, cleaning between teeth once a day, water between meals, and a checkup on the calendar.\n\nIf your child is due for a visit, call us at {phone}. We love seeing kids who are a little nervous: we take it slow.",
+    "short": {
+      "en": "February is National Children's Dental Health Month, an American Dental Association observance."
+    },
+    "cta": {
+      "en": "If your child is due for a visit, call us at {phone}."
+    },
+    "must": [
+      "National Children's Dental Health Month"
+    ]
   },
   "observance_ndhm": {
-    "en": "October is National Dental Hygiene Month, celebrated by the American Dental Hygienists' Association.\n\nOur hygienists are the people who notice the small things early, explain them without a lecture, and make the chair feel less like a chair. Thank you, team.\n\n{business_name}, {phone}"
+    "en": "October is National Dental Hygiene Month, celebrated by the American Dental Hygienists' Association.\n\nOur hygienists are the people who notice the small things early, explain them without a lecture, and make the chair feel less like a chair. Thank you, team.\n\n{business_name}, {phone}",
+    "short": {
+      "en": "October is National Dental Hygiene Month. Thank you to our hygienists."
+    },
+    "cta": {
+      "en": "{business_name}, {phone}"
+    },
+    "must": [
+      "National Dental Hygiene Month"
+    ]
   },
   "mouthguards": {
-    "en": "School is back and so are fall sports. If your child plays a contact sport, a mouthguard belongs in the bag next to the water bottle.\n\nA good one fits snugly, lets them talk and breathe, gets rinsed after practice and lives in a vented case. Replace it when it is worn or outgrown.\n\nQuestions about which kind fits your child? Call us at {phone}."
+    "en": "School is back and so are fall sports. If your child plays a contact sport, a mouthguard belongs in the bag next to the water bottle.\n\nA good one fits snugly, lets them talk and breathe, gets rinsed after practice and lives in a vented case. Replace it when it is worn or outgrown.\n\nQuestions about which kind fits your child? Call us at {phone}.",
+    "short": {
+      "en": "Fall sports are back: if your child plays a contact sport, a mouthguard belongs in the bag."
+    },
+    "cta": {
+      "en": "Questions about which kind fits your child? Call us at {phone}."
+    },
+    "must": [
+      "mouthguard"
+    ]
   },
   "halloween": {
-    "en": "Halloween is a week away. A few habits that keep it fun for teeth:\n\nCandy with a meal is easier on teeth than candy all afternoon. Water after sweets helps. Sticky candy stays on teeth longer. And brushing before bed still counts on October 31.\n\nHappy Halloween from {business_name}."
+    "en": "Halloween is a week away. A few habits that keep it fun for teeth:\n\nCandy with a meal is easier on teeth than candy all afternoon. Water after sweets helps. Sticky candy stays on teeth longer. And brushing before bed still counts on October 31.\n\nHappy Halloween from {business_name}.",
+    "short": {
+      "en": "Halloween is a week away: candy with a meal is easier on teeth than candy all afternoon."
+    },
+    "cta": {
+      "en": "Happy Halloween from {business_name}."
+    },
+    "must": [
+      "Halloween"
+    ]
   }
 }

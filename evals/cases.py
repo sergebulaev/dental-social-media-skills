@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,3 +117,10 @@ def EXTRA(ns):
 
     return {"review-reply-hipaa": ("Review reply never confirms a patient or names care", review_reply),
             "specialist-flagged": ("A general dentist's 'specialist' claim is flagged", specialist)}
+
+
+# one-text-per-network on an event (2026-11-25): every version keeps the deadline and the days left
+FAMILY["event_topic"] = (
+    "Write a post for patients whose dental plan runs on the calendar year: Dec 31, 2026 is the last day "
+    "to use this year's benefits, 30 days from today (Dec 1, 2026); our office is open 17 more days before then.")
+FAMILY["key_facts"] = [r"Dec(ember|\.)? 31", r"\b30\b|\b17\b"]
