@@ -148,8 +148,8 @@ anything that expresses or implies specialization.
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
 | SPECIALIST-CLAIM | flag | "specialist", "specializing in", "board-certified", "practice limited to", and implied specialty: "cosmetic dentist", "implant expert", "implantologist" (ADA 5.I) | "We specialize in implants" (general dentist) | "We place implants." plus the provider statement |
-| SPECIALTY-NOT-RECOGNIZED | block | Specialist in an area that is not a recognized specialty (cosmetic, implants, sedation, TMJ, holistic, family...) | "Dr. Okafor is Maple Grove's implant specialist" | "Dr. Okafor places implants. Dr. Maya Okafor, DDS, is a general dentist." |
-| GENERAL-DENTIST-SERVICES | fix | A post announcing implants, root canals, aligners, braces, extractions, gum treatment, veneers, crowns, dentures, sedation... carries the profile's `provider_statement` | "Now offering same-day crowns!" | appended: "Dr. Maya Okafor, DDS, is a general dentist." |
+| SPECIALTY-NOT-RECOGNIZED | block | Specialist in an area that is not a recognized specialty (cosmetic, implants, sedation, TMJ, holistic, family...) | "Dr. Sample is Example's implant specialist" | "Dr. Sample places implants. Dr. Maya Sample, DDS, is a general dentist." |
+| GENERAL-DENTIST-SERVICES | fix | A post announcing implants, root canals, aligners, braces, extractions, gum treatment, veneers, crowns, dentures, sedation... carries the profile's `provider_statement` | "Now offering same-day crowns!" | appended: "Dr. Maya Sample, DDS, is a general dentist." |
 
 `practice_type` in the profile decides how a SPECIALIST-CLAIM flag is
 handled: `general` means it is always rewritten; a recognized specialty

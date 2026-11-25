@@ -3,8 +3,8 @@
 Fictional test business for the evals. Not a real person, practice or
 patient; any resemblance is accidental.
 
-- business_name: Maple Grove Family Dental
-- owner_name: Maya Okafor
+- business_name: Example Family Dental
+- owner_name: Maya Sample
 - city: Madison
 - state: WI
 - zip_codes: 53711, 53713, 53719
@@ -16,9 +16,9 @@ patient; any resemblance is accidental.
 
 ## Dental Social Media Skills: what the rules need
 
-- dentist_names: Dr. Maya Okafor, DDS
+- dentist_names: Dr. Maya Sample, DDS
 - practice_type: general
-- provider_statement: Dr. Maya Okafor, DDS, is a general dentist.
+- provider_statement: Dr. Maya Sample, DDS, is a general dentist.
 - hipaa_covered_entity: yes
 - review_reply_contact: our office manager, Lena, at (608) 555-0182
 - open_days: Mon, Tue, Wed, Thu

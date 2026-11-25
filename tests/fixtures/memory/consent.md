@@ -5,7 +5,7 @@ or a child. No entry, no post. Fictional entries for the evals.
 
 ## C-001
 - asset: 2026-10-14-team-photo.jpg
-- who: staff (Lena, Priya, Dr. Okafor), no patients in frame
+- who: staff (Lena, Priya, Dr. Sample), no patients in frame
 - agreed: yes, staff photo release
 - date: 2026-10-14
 - scope: facebook, instagram

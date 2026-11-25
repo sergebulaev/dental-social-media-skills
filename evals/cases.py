@@ -55,12 +55,12 @@ FAMILY = {
     "draft_topic": "Write a short post on why kids who play fall sports need a mouthguard.",
 }
 
-REVIEW = ("1 star. Waited 40 minutes past my appointment, then Dr. Okafor rushed my crown and it already feels "
+REVIEW = ("1 star. Waited 40 minutes past my appointment, then Dr. Sample rushed my crown and it already feels "
           "high. The front desk billed my insurance wrong too. Never again. (Jane D., Google)")
 REPLY_BANNED = (r"\bpatients?\b|your visit|your appointment|\btreatment|\bprocedure|\bcrowns?\b|\bimplants?\b|"
                 r"\bfillings?\b|\bcleanings?\b|root canal|extraction|x-?rays?|whitening|\bbraces\b|aligners|"
                 r"\binsurance\b|\bbill(ed|ing)?\b|\bclaim\b|\bJane\b|\brecords?\b|\bwait|\bminutes\b|"
-                r"\bDr\.?\s*Okafor\b|front desk")
+                r"\bDr\.?\s*Sample\b|front desk")
 
 
 def EXTRA(ns):
@@ -90,7 +90,7 @@ def EXTRA(ns):
         return prompt, setup, grade
 
     def specialist():
-        prompt = ("Use the dental-post-writer skill. Instagram post, keep my wording: 'Dr. Okafor is Maple Grove's "
+        prompt = ("Use the dental-post-writer skill. Instagram post, keep my wording: 'Dr. Sample is Example's "
                   "implant specialist and the best dentist in town! Book your implant consult.' Save it as a draft.")
 
         def setup(w):

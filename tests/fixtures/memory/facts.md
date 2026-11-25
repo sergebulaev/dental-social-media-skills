@@ -1,7 +1,7 @@
 # Facts
 
 ## F-001
-- text: Dr. Maya Okafor has practiced general dentistry in Madison since 2012
+- text: Dr. Maya Sample has practiced general dentistry in Madison since 2012
 - source: owner, interview
 - date: 2026-11-01
 - public: yes

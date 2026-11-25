@@ -198,7 +198,7 @@
         "\\bspecialist in (dental anesthesiology|dental public health|endodontics|oral and maxillofacial (pathology|radiology|surgery)|oral medicine|orofacial pain|orthodontics|pediatric dentistry|periodontics|prosthodontics)\\b"
       ],
       "append": "{provider_statement}",
-      "message": "When a practice announces services, a general dentist states that a general dentist provides them, so nobody reads a specialist into it. The profile's provider_statement is appended (e.g. 'Dr. Maya Okafor, DDS, is a general dentist.').",
+      "message": "When a practice announces services, a general dentist states that a general dentist provides them, so nobody reads a specialist into it. The profile's provider_statement is appended (e.g. 'Dr. Maya Sample, DDS, is a general dentist.').",
       "source": "ADA Code 5.I (general practitioner announcement of services)",
       "checked": "2026-11-19"
     },

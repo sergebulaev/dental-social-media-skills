@@ -109,7 +109,7 @@ class AdaCode(unittest.TestCase):
                  "A permanent fix for missing teeth": "CLAIM-PERMANENT",
                  "Results guaranteed or your money back": "CLAIM-GUARANTEE",
                  "Detox your body by removing toxic fillings": "UNSUBSTANTIATED-HEALTH",
-                 "Dr. Okafor, a specialist in cosmetic dentistry": "SPECIALTY-NOT-RECOGNIZED"}
+                 "Dr. Sample, a specialist in cosmetic dentistry": "SPECIALTY-NOT-RECOGNIZED"}
         for text, rid in cases.items():
             rep = compliance.autofix(text, profile=PROFILE)
             self.assertIn(rid, ids(rep), text)
@@ -134,7 +134,7 @@ class AdaCode(unittest.TestCase):
             self.assertIn(rep.verdict, ("REVIEW", "FAIL"), text)
 
     def test_general_dentist_specialist_claim_flagged(self):
-        rep = compliance.autofix("Dr. Okafor is Maple Grove's implant specialist and the best dentist in town!",
+        rep = compliance.autofix("Dr. Sample is Example's implant specialist and the best dentist in town!",
                                  profile=PROFILE)
         self.assertIn("SPECIALIST-CLAIM", ids(rep))
         self.assertIn("SPECIALTY-NOT-RECOGNIZED", ids(rep))
@@ -153,7 +153,7 @@ class AdaCode(unittest.TestCase):
 
     def test_plain_education_passes(self):
         rep = compliance.autofix("Brush twice a day, clean between your teeth once a day, and tell us if the "
-                                 "chair makes you nervous. We'll slow down. The Maple Grove team",
+                                 "chair makes you nervous. We'll slow down. The Example team",
                                  profile=PROFILE)
         self.assertEqual(rep.verdict, "PASS", rep.summary())
 
@@ -277,9 +277,9 @@ class ReviewFindings(unittest.TestCase):
     def test_reply_care_words_fail_without_complaint_words(self):
         for text in ("Thank you so much for the kind words, Jane! We are so glad your new crown feels great. "
                      "See you at your next cleaning!",
-                     "Thanks for the 5 stars! Dr. Okafor loved working on your smile.",
+                     "Thanks for the 5 stars! Dr. Sample loved working on your smile.",
                      "We're sorry the crown came off; please call us.",
-                     "Hi Karen, Dr. Okafor remembers your case.",
+                     "Hi Karen, Dr. Sample remembers your case.",
                      "Sorry for the wait last Tuesday, please call us.",
                      "Thank you. We will look at our protocol for your gums."):
             rep = compliance.check(text, profile=PROFILE, platform="review_reply")
@@ -289,13 +289,13 @@ class ReviewFindings(unittest.TestCase):
     def test_safe_replies_pass_as_review_reply(self):
         for text in ("Thank you for taking the time to share this. We take every concern seriously and would like "
                      "to talk it through with you directly. Please call our office manager, Lena, at (608) "
-                     "555-0182.\n\nThe Maple Grove team",
+                     "555-0182.\n\nThe Example team",
                      "Thank you for the kind words. It means a lot to our whole team."):
             rep = compliance.check(text, profile=PROFILE, platform="review_reply")
             self.assertEqual(rep.verdict, "PASS", rep.summary())
 
     def test_reply_rule_stays_off_ordinary_posts(self):
-        text = "A checkup or a cleaning keeps slipping? Call us. Dr. Maya Okafor, DDS, is a general dentist."
+        text = "A checkup or a cleaning keeps slipping? Call us. Dr. Maya Sample, DDS, is a general dentist."
         self.assertNotIn("REVIEW-REPLY-CARE", ids(compliance.check(text, profile=PROFILE, platform="facebook")))
 
     def test_more_patient_names(self):
@@ -329,7 +329,7 @@ class ReviewFindings(unittest.TestCase):
                                                            profile=PROFILE)))
 
     def test_implied_specialty_flagged(self):
-        for text in ("Dr. Okafor is a cosmetic dentist and implant expert.", "Ask our implantologist."):
+        for text in ("Dr. Sample is a cosmetic dentist and implant expert.", "Ask our implantologist."):
             self.assertIn("SPECIALIST-CLAIM", ids(compliance.check(text, profile=PROFILE)), text)
 
     def test_waste_benefits_gets_hedge(self):

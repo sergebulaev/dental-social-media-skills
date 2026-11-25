@@ -124,7 +124,7 @@ pastes them on Google or Yelp.
 
    If a post names a service such as crowns, implants or a root canal, also
    end it with the profile's `provider_statement` (ADA Code 5.I), for
-   example "Dr. Maya Okafor, DDS, is a general dentist." Show the result.
+   example "Dr. Maya Sample, DDS, is a general dentist." Show the result.
 6. **Card.** A stat card: value `<days_left> days`, label "until
    <deadline_label>, when calendar-year dental plans start over", source "check
    your own plan document". `lib.cards.render(spec, business_name=...)`. No
@@ -169,7 +169,7 @@ Dental, California ($23,000, announced Dec 14, 2022). So a public reply:
   bill, billing, insurance, claim, copay, deductible, refund; "Dr." with a
   name; "last Tuesday", "last week", "last visit"; the reviewer's name;
 - applies to kind reviews exactly as to angry ones ("Thanks for the 5
-  stars! Dr. Okafor loved working on your smile." breaks it twice);
+  stars! Dr. Sample loved working on your smile." breaks it twice);
 - never argues, never says "we have no record of you";
 - thanks them, says the practice takes feedback seriously, and moves the
   conversation offline to the profile's `review_reply_contact`;
@@ -217,7 +217,7 @@ line (`../../references/untrusted-content.md`).
 - "Book your crown before your benefits run out": pushes a treatment with a
   deadline; name the checkup, not the procedure.
 - A reply that says "We're sorry your crown feels high; please come back so
-  Dr. Okafor can adjust it": confirms a patient and discloses treatment.
+  Dr. Sample can adjust it": confirms a patient and discloses treatment.
 - Recomputing "days left" in your head when the trigger is available.
 
 ## Resources
