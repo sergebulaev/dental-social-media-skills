@@ -67,7 +67,7 @@ This bundle writes your practice's own organic posts: the benefits countdown, he
 
 ### What should dentists and dental practices post on social media?
 
-Posts that start from data your clients care about: the year-end benefits countdown, Children's Dental Health Month (February), Dental Hygiene Month (October), mouthguard and Halloween posts, and HIPAA-safe replies to online reviews. Add benefits and the calendar, kids and parents, everyday habits, what happens at the dentist. The skill has 112 post ideas and a calendar for the year.
+Posts that start from data your clients care about: the year-end benefits countdown, Children's Dental Health Month (February), Dental Hygiene Month (October), mouthguard and Halloween posts, and HIPAA-safe replies to online reviews. Add benefits and the calendar, kids and parents, everyday habits, what happens at the dentist. The skill has 158 post ideas and a calendar for the year.
 
 ### What rules apply to dentist social media posts?
 
@@ -161,16 +161,16 @@ ideas, lessons, consent. Plain markdown. Keep it private.
 
 **Dates and data in December:** Countdown every week (Dec 1, 8, 15, 22, 29); holiday closures (federal holidays from the holiday feed plus `closed_dates`); New Year's Eve hours.
 
-- Countdown Oct 1 (d91), the first of the series: "If your dental plan runs on the calendar year, Dec 31 is <days_left> days away." (trigger)
+- Countdown Dec 1 (d30), with the open days left: "We're open <open_days_left> more days before Dec 31." (trigger)
+- Countdown Dec 29 (d2): "Last days of the year: here's how to check what your plan still covers." (trigger)
 - Holiday closures in December, from the holiday list and your own closures. (holiday feed, profile)
-- "Changing jobs? Ask HR when your dental coverage starts and ends."
-- New Year: "One small habit for the year: two minutes, twice a day."
-- How to keep a mouthguard clean: rinse, case, replace.
-- "How much toothpaste for a small child? The ADA's answer." (ADA MouthHealthy, quote it)
-- Cleaning between teeth once a day: floss, picks or a water flosser, whichever you'll use.
-- Sugar-free gum after lunch: what the ADA says about it. (ADA MouthHealthy)
-- Mouthwash: what it can and can't do.
+- "Why we chose dentistry": a team member's answer (with their yes).
 - Food drive or toothbrush drive in December.
+- December: Medicare open enrollment ends Dec 7: if you're switching plans, ask how dental is covered.
+- December: stocking stuffers for teeth: a new toothbrush, floss picks, a travel case.
+- December: winter sports start: mouthguards for hockey, skiing and snowboarding.
+- December: holiday cookie season: sweets with meals, water after, brush before bed.
+- December: closed on Christmas Eve or New Year's Eve? Post the exact dates once, early in the month. (`closed_dates`)
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->

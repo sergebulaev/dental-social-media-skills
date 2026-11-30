@@ -1,4 +1,4 @@
-# Dental social media post ideas (112)
+# Dental social media post ideas (158)
 
 Ideas for dentists and dental practices, grouped by pillar, each with a
 first line you can adapt. None names or tags a patient, promises a result,
@@ -16,6 +16,7 @@ Contents
 - Myths and questions (71-86)
 - Team and office (87-100)
 - Community and proof (101-112)
+- Month by month (113-158)
 
 ## Benefits and the calendar (1-18)
 
@@ -149,3 +150,52 @@ Contents
 110. "How to leave honest feedback": a link, no reward and no hint of a 5-star ask.
 111. Emergency hours: what counts as an emergency and how to reach you.
 112. End of year: thank the community, holiday hours, see you in January.
+
+## Month by month (113-158)
+
+113. January: "If your plan runs on the calendar year, the first checkup of the new plan year is a good one to book early."
+114. January: Martin Luther King Jr. Day hours, and how to reach us that Monday. (holiday feed)
+115. January: cold air and sensitive teeth: what it can mean and when to mention it at a checkup.
+116. February: Valentine's candy: sticky sweets vs ones that melt fast, and water after.
+117. February: Presidents Day hours, posted the week before. (holiday feed)
+118. February: one page from the ADA's National Children's Dental Health Month materials, with the link. (ADA)
+119. March: spring break is a week off school: a good week for a kids' checkup.
+120. March: World Oral Health Day, March 20 (FDI World Dental Federation): one habit, with the FDI link.
+121. March: clocks spring forward: keep the bedtime brushing routine through the time change.
+122. March: tooth-friendly snacks for the after-school slump: cheese, fruit, water.
+123. April: spring sports start: a mouthguard checklist for the first practice. (checklist card)
+124. April: Oral Cancer Awareness Month (Oral Cancer Foundation): what we look at during a checkup.
+125. April: spring cleaning for the bathroom shelf: a new toothbrush, and a clean case too.
+126. April: allergy season and a stuffy nose: why the upper teeth can feel sore, and when to call.
+127. May: Memorial Day hours, posted the week before. (holiday feed)
+128. May: graduation photos coming up: whitening questions to ask first, with no promised results.
+129. May: wedding season: plan the checkup a few weeks before the date, not the last week.
+130. May: Mother's Day: a thank-you to the moms on our team (with their yes).
+131. June: Juneteenth hours, posted the week before. (holiday feed)
+132. June: our summer schedule, and how to book around camps and trips.
+133. June: Men's Health Month: a short reminder that the checkup counts too.
+134. June: Father's Day: a team dad's favorite tooth tip (with his yes).
+135. July: Independence Day hours, posted the week before. (holiday feed)
+136. July: lemonade, soda, sports drinks: summer sips and teeth, and water after.
+137. July: if your plan year starts July 1, your new benefits year just began. (trigger with `benefits_deadline: 06-30`)
+138. July: barbecue season: corn, ribs and popcorn hulls between teeth, and floss after.
+139. August: back-to-school checkups: book before your district's first day. (`back_to_school` in the profile)
+140. August: practices for fall sports start: a mouthguard in the bag from day one.
+141. August: lunchbox swaps that are easier on teeth: water bottle, cheese stick, crunchy vegetables.
+142. August: college move-in: keep the checkup at home over break or find a dentist near campus.
+143. September: Labor Day hours, posted the week before. (holiday feed)
+144. September: National Preparedness Month (Ready.gov): a toothbrush and a denture case in the go-bag.
+145. September: Healthy Aging Month: dentures, dry mouth and medicines, for older neighbors.
+146. October: Medicare open enrollment opens Oct 15: ask whether a plan includes dental, and what kind.
+147. October: Columbus Day: are we open that Monday? Our hours, and how to reach us.
+148. October: a candy buy-back or donation drive in town, if one runs (no tie to treatment).
+149. November: clocks fall back: keep the evening brushing routine when it gets dark early.
+150. November: Veterans Day: a thank-you to the veterans on our team and in town (with their yes).
+151. November: National Diabetes Month (NIDDK): gum health questions to bring to both your doctors.
+152. November: Great American Smokeout (American Cancer Society, the third Thursday): what we look for at a checkup.
+153. November: open enrollment season at work: three dental-plan questions to ask HR before you choose.
+154. December: Medicare open enrollment ends Dec 7: if you're switching plans, ask how dental is covered.
+155. December: stocking stuffers for teeth: a new toothbrush, floss picks, a travel case.
+156. December: winter sports start: mouthguards for hockey, skiing and snowboarding.
+157. December: holiday cookie season: sweets with meals, water after, brush before bed.
+158. December: closed on Christmas Eve or New Year's Eve? Post the exact dates once, early in the month. (`closed_dates`)
