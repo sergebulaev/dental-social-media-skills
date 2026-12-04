@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/dental-social-media-skills-hero.jpg" alt="Dental social media skills for dental practices: the Benefits Countdown turns the Dec 31 plan-year reset into HIPAA-checked posts and a countdown card, saved as a Publora draft" width="900" />
+</p>
+
 # Dental Social Media Skills for Claude and Codex
 
 <p align="center">
@@ -53,6 +57,14 @@ This bundle writes your practice's own organic posts: the benefits countdown, he
 - "Plan February" -> Children's Dental Health Month, Valentine's candy
   tips, team posts, education and the Presidents Day hours
   from the holiday list.
+
+### What the picture looks like
+
+<p align="center">
+  <img src="assets/examples/benefits-countdown.jpg" alt="Dental benefits countdown card for dental practice social media: 30 days until Dec 31, when calendar-year dental plans start over; check your own plan document; Example Family Dental" width="420" />
+</p>
+
+A countdown card the Benefits Countdown made on December 1, 2026 for the fictional practice in the tests. It names no dollar amount and no treatment, and it sends people to their own plan document, because plans differ and some do not follow the calendar year. The card is typeset, not drawn by a model, so the number on it is the number of days to the date.
 
 ## The 3 skills
 
