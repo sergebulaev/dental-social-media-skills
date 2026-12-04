@@ -79,7 +79,7 @@ A countdown card the Benefits Countdown made on December 1, 2026 for the fiction
 
 ### What should dentists and dental practices post on social media?
 
-Posts that start from data your clients care about: the year-end benefits countdown, Children's Dental Health Month (February), Dental Hygiene Month (October), mouthguard and Halloween posts, and HIPAA-safe replies to online reviews. Add benefits and the calendar, kids and parents, everyday habits, what happens at the dentist. The skill has 158 post ideas and a calendar for the year.
+Posts that start from dates and data your patients care about: the year-end benefits countdown, Children's Dental Health Month (February), Dental Hygiene Month (October), mouthguard and Halloween posts, and HIPAA-safe replies to online reviews. Add benefits and the calendar, kids and parents, everyday habits, what happens at the dentist. The skill has 158 post ideas and a calendar for the year.
 
 ### What rules apply to dentist social media posts?
 
@@ -148,8 +148,8 @@ per account a month.
 - ADA Advisory Opinion 4.E.1 (2025): influencers paid a share of patient fees are fee splitting; FTC endorsement and review rules.
 
 The rules are the bundle's reading of public sources, each with its source
-and the date it was checked (`references/compliance.md`, verified
-2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+and the date it was checked (`references/compliance.md`, citations
+re-read 2026-12-04, reviewed quarterly). **Not legal advice; you are responsible
 for your posts.**
 
 ## Autopilot: posts while you work
