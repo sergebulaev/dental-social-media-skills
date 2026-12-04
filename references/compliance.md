@@ -5,11 +5,13 @@ review reply, with the source, an example and the fix. Machine half:
 `compliance-rules.json` (same ids), run by `scripts/check_post.py` and the
 autopilot. Rules every vertical shares: `compliance-common.md`.
 
-Verified 2026-11-19 against the sources named; reviewed quarterly. **Not
-legal advice.** "ADA" here means the American Dental Association and its
+Verified 2026-11-19 against the sources named; citations re-read against
+the primary sources on 2026-12-04; reviewed quarterly. **Not legal
+advice.** "ADA" here means the American Dental Association and its
 Principles of Ethics and Code of Professional Conduct (the edition "with
 official advisory opinions revised to October 2025", read from ada.org on
-2026-11-19), not the Americans with Disabilities Act. The ADA Code binds ADA
+2026-12-04, file `2026_code_of_ethics_complete.pdf`), not the Americans
+with Disabilities Act. The ADA Code binds ADA
 members; state dental boards have their own advertising rules, often
 stricter, and HIPAA binds every covered entity.
 
@@ -44,10 +46,15 @@ entity. A patient's name, @handle, face, story, review or treatment is
 protected health information, and using it in marketing needs a written
 authorization: "a covered entity must obtain an authorization for any use or
 disclosure of protected health information for marketing" (45 CFR
-164.508(a)(3)(i), eCFR read 2026-11-19). A valid authorization has the core
+164.508(a)(3)(i), eCFR read 2026-12-04). A valid authorization has the core
 elements of 164.508(c)(1): what is disclosed, by whom, to whom, the purpose,
-an expiration date or event, and the signature and date. A line buried in an
-intake form may not meet them.
+an expiration date or event, and the signature and date; and the required
+statements of 164.508(c)(2): the right to revoke in writing, whether
+treatment can be conditioned on signing, and that the information may be
+redisclosed. It may not be combined with another document (164.508(b)(3)),
+so a line buried in an intake form does not meet it. The HIPAA Privacy Rule
+final rule of November 19, 2026 (91 FR 74848, effective January 19, 2027)
+does not amend 164.508 or 164.502(a) and (g); checked 2026-12-04.
 
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
@@ -65,10 +72,11 @@ entry up first (agreed, not expired, this network in scope), and
 `scripts/check_post.py` also checks that a post carrying the line has a
 matching `consent.md` entry for the platform.
 
-OCR precedent outside dentistry: a physical therapy practice (Complete P.T.)
-posted patient testimonials with names and photos without authorization;
-reported by secondary sources only, the HHS page refuses scripts, so the
-year and amount are **not verified** here and not quoted.
+OCR precedent outside dentistry: Complete P.T., Pool & Land Physical
+Therapy (Los Angeles area) posted patient testimonials, with full names and
+full-face photos, on its website without valid HIPAA authorizations; it paid
+$25,000 and adopted a corrective action plan (HHS resolution agreement page,
+February 2016, read 2026-12-04 from the Internet Archive copy of hhs.gov).
 
 ## HIPAA: replies to reviews
 
@@ -92,11 +100,14 @@ with two dental practices over review replies:
   cost.
 - **New Vision Dental** (B. Brandon Au, DDS), California: $23,000 and a
   two-year corrective action plan, announced December 14, 2022; Yelp replies
-  disclosed patients' names, treatment and insurance.
+  gave patients' full names where the reviewers had used Yelp nicknames,
+  and details of their visits and insurance.
 
-Both amounts and dates were checked against the HHS announcements as
-reported by HIPAA Journal, the California Dental Association and trade press
-on 2026-11-19 (hhs.gov returns 403 to scripts). The regex catches the common
+Both amounts, dates, the two-year terms and the disclosures were read
+2026-12-04 in the HHS resolution agreements and press release (Elite) and
+the HHS agreement page and resolution agreement (New Vision); hhs.gov
+returns 403 to scripts, so the Internet Archive copies of the hhs.gov pages
+and the hhs.gov PDF were read. Both agreements cite 45 CFR 164.502(a). The regex catches the common
 phrasings; the skill also reads every reply against the full list in
 `dental-benefits-countdown`, because a hint ("we fixed it the same day")
 can confirm a patient without any listed word.
@@ -130,17 +141,19 @@ claims to rest on competent and reliable scientific evidence.
 
 ## Specialist wording (ADA 5.H, 5.I)
 
-ADA Code 5.H: a dentist may announce as a specialist only in a specialty
+ADA Code 5.H: a dentist may announce as a specialist in a specialty
 recognized by the National Commission on Recognition of Dental Specialties
-and Certifying Boards, and only with the education it requires, using
-"specialist in". The 12 recognized specialties (NCRDSCB list and ADA Code
-5.H, both read 2026-11-19): dental anesthesiology, dental public health,
+and Certifying Boards (or one recognized under the standards of the
+dentist's own jurisdiction), only with the education it requires, and
+should use "specialist in". The 12 recognized specialties (NCRDSCB list and
+ADA Code 5.H, both read 2026-12-04): dental anesthesiology, dental public health,
 endodontics, oral and maxillofacial pathology, oral and maxillofacial
 radiology, oral and maxillofacial surgery, oral medicine, orofacial pain,
 orthodontics and dentofacial orthopedics, pediatric dentistry, periodontics,
 prosthodontics. The three newest are dental anesthesiology (definition
-adopted 2019), oral medicine and orofacial pain (2020); **none was added in
-2025** (the research note said 2025; the NCRDSCB page shows 2019 and 2020).
+adopted March 2019), oral medicine and orofacial pain (September 2020);
+**none was recognized in 2025**: the 2025 edition of the ADA Code only added
+those three to the list in 5.H (ADA News, February 24, 2025).
 ADA Code 5.I: general dentists announcing services "shall also state that
 the services are being provided by general dentists" and must avoid
 anything that expresses or implies specialization.
@@ -154,9 +167,14 @@ anything that expresses or implies specialization.
 `practice_type` in the profile decides how a SPECIALIST-CLAIM flag is
 handled: `general` means it is always rewritten; a recognized specialty
 means "specialist in <that specialty>" may stay and satisfies the services
-rule. A credential in a non-specialty area needs the disclaimer of ADA
-5.I.1 ("... is not recognized as a specialty area by the National
-Commission ..."); the writer asks before using one.
+rule. A general dentist may announce a certification or diplomate status
+in a non-specialty area only under ADA 5.I.1: the credentialing body
+requires a full-time advanced program of at least 12 months, training and
+experience, and an oral and written exam; the dentist says they are a
+general dentist; and the post says "[area] is not recognized as a specialty
+area by the National Commission on Recognition of Dental Specialties and
+Certifying Boards or [your state]". A specialist announcing such a
+credential follows ADA 5.H.2. The writer asks before using one.
 
 ## Health claims and fluoride (ADA 5.F.7, 2025)
 
@@ -166,7 +184,12 @@ claims that the product or service featured is safe and efficacious without
 scientific evidence" is false or misleading; it names statements on the
 safety and efficacy of fluoride without studies to back them, holistic
 claims and services "that claim to remove toxic substances from the body",
-and requires influencers to disclose paid partnerships.
+and requires influencers to disclose paid partnerships. Two older
+opinions cover the same claims: 5.A.1 (removing amalgam fillings from a
+non-allergic patient "for the alleged purpose of removing toxic substances
+from the body", at the dentist's recommendation alone, is unethical) and
+5.A.2 (representing that treatment can "diagnose, cure or alleviate"
+disease without accepted scientific knowledge or research).
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
@@ -209,7 +232,7 @@ by one.
 | BENEFITS-RESET-HEDGE | fix | A benefits deadline is never stated as true for every plan | "Your dental benefits reset Dec 31. Use it or lose it!", "Don't let your benefits go to waste. Book before Dec 31!" | "If your dental plan runs on the calendar year, ..." and the appended line "Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer." |
 
 What is supported: ADA MouthHealthy ("Use Dental Insurance Before the End of
-the Year", read 2026-11-19) says "Many insurance companies have a benefit
+the Year", read 2026-11-19, re-read 2026-12-04) says "Many insurance companies have a benefit
 deadline of December 31", that unused benefits "don't roll over into the
 New Year for most dental plans", and that "some plans may end at different
 times of the year". No national share of calendar-year plans is quoted: we
@@ -221,7 +244,7 @@ treatment pitch to the deadline.
 
 | Id | Level | Rule | Fails |
 |---|---|---|---|
-| CHILD-PATIENT | flag | A child as a patient: a parent's or guardian's authorization (45 CFR 164.502(g), 164.508), first name at most, no school, no town | "Her first visit went great! Photo below." |
+| CHILD-PATIENT | flag | A child as a patient: a parent's or guardian's authorization (the parent signs as the minor's personal representative, 45 CFR 164.502(g)(3), and 164.508), first name at most, no school, no town | "Her first visit went great! Photo below." |
 
 February posts (National Children's Dental Health Month) are about habits,
 not about a named child.

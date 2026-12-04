@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/dental-social-media-skills-hero.jpg" alt="Dental social media skills for dental practices: the Benefits Countdown turns the Dec 31 plan-year reset into HIPAA-checked posts and a countdown card, saved as a Publora draft" width="900" />
+  <img src="assets/dental-social-media-skills-hero.jpg" alt="Dental social media skills for dental practices: the Benefits Countdown turns the end of the plan year (Dec 31 for calendar-year plans) into HIPAA-checked posts and a countdown card, saved as a Publora draft" width="900" />
 </p>
 
 # Dental Social Media Skills for Claude and Codex
@@ -143,8 +143,8 @@ per account a month.
 
 - HIPAA authorization (45 CFR 164.508) for any patient photo, name, handle, story or review; a consent ledger, no entry no post.
 - Review replies that never confirm a patient relationship or mention care (HHS OCR settlements with dental practices, 2019 and 2022).
-- American Dental Association (ADA) Code 5.F and Advisory Opinion 5.F.7 (2025, social media): no false, misleading or unsubstantiated claims ("painless", "guaranteed", "permanent").
-- ADA Code 5.H and 5.I: "specialist" only in the 12 recognized specialties; general dentists say so when announcing services.
+- American Dental Association (ADA) Code 5.F and Advisory Opinion 5.F.7 (2025, social media), with 5.A.1 and 5.A.2 for detox and "toxic filling" claims: no false, misleading or unsubstantiated claims ("painless", "guaranteed", "permanent").
+- ADA Code 5.H and 5.I: "specialist" only in the 12 recognized specialties (or one the dentist's state recognizes); general dentists say so when announcing services.
 - ADA Advisory Opinion 4.E.1 (2025): influencers paid a share of patient fees are fee splitting; FTC endorsement and review rules.
 
 The rules are the bundle's reading of public sources, each with its source

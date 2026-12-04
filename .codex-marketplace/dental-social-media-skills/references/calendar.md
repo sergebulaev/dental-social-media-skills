@@ -28,7 +28,7 @@ Contents
 | April | Spring sports start: mouthguards for spring sports |
 | May | Graduation and wedding season: plan ahead for whitening questions (no promised results); Memorial Day hours |
 | June | Summer schedule; travel tips for teeth (a travel kit checklist) |
-| July | July 4 hours; summer drinks and teeth (sugar, acid, water) |
+| July | July 4 hours (July 4, 2027 is a Sunday: the federal holiday is observed Monday, July 5; take the date from the holiday feed); summer drinks and teeth (sugar, acid, water) |
 | August | Back to school: checkups before the school year, sports mouthguards (profile date) |
 | September | Labor Day hours; fall sports; "if your plan runs on the calendar year, there are four months left" (no countdown number yet) |
 | October | Countdown starts Oct 1, then every 2 weeks (Oct 1, 15, 29); National Dental Hygiene Month (ADHA): thank your hygienists; Halloween a week before Oct 31 |
@@ -72,7 +72,11 @@ line; the days left and open days left come from `autopilot/trigger.py`.
 
 - Federal holidays (from `https://date.nager.at/api/v3/PublicHolidays/<year>/US`;
   saved list for 2026 in `tests/fixtures/feeds/holidays-2026-us.json`):
-  hours and closure posts the week before.
+  hours and closure posts the week before. Weekend holidays move: in
+  2027 Christmas is observed Friday, Dec 24, and New Year's Day 2028 is
+  observed Friday, Dec 31, 2027 (date.nager.at lists that one under 2028;
+  checked 2026-12-04; the autopilot reads next year's list too, so it is
+  counted as a holiday).
 - National Children's Dental Health Month: all of February (ADA page:
   2026 materials continue from 2025, new designs for 2027).
 - National Dental Hygiene Month: all of October (ADHA, 2026 page live).

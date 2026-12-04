@@ -112,12 +112,13 @@ End with: `learned: ...`.
   authorization. The writer looks the asset up in `consent.md`; no entry,
   an expired one or one without this network means the post does not use
   it. "Thanks @jane.doe for trusting us with your root canal" is blocked.
-- **ADA Code 5.F, 5.F.2, 5.F.7**: no "painless", "pain-free",
+- **ADA Code 5.F, 5.F.2, 5.F.7 (and 5.A.1, 5.A.2 for detox claims)**: no "painless", "pain-free",
   "guaranteed", "permanent", no superior-results or safety claims the
   post cannot back with evidence, no detox or "toxic filling" claims.
   "Best dentist in town" is flagged.
 - **ADA Code 5.H and 5.I**: "specialist" only for a dentist qualified in a
-  specialty recognized by the National Commission (12 today). A general
+  specialty recognized by the National Commission (12 today) or by their
+  state. A general
   dentist never says or implies specialist; when a post announces
   implants, root canals, aligners, extractions and similar services, it
   states that a general dentist provides them (`provider_statement`).

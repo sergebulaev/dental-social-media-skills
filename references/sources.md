@@ -1,7 +1,8 @@
 # Sources of dental post ideas
 
 Where posts come from, how often, in what format, and what to do when a
-site refuses a script. Checked 2026-11-19 from a US server.
+site refuses a script. Checked 2026-11-19 from a US server; every URL and
+status below re-checked 2026-12-04 (same results unless noted).
 
 Contents
 - The benefits calendar (date-driven, automatic)
@@ -52,7 +53,7 @@ Contents
 | Observance | When | Source (HTTP on 2026-11-19) |
 |---|---|---|
 | National Children's Dental Health Month | February | ADA, `https://www.ada.org/resources/community-initiatives/national-childrens-dental-health-month` (200). The page says the 2026 materials continue from 2025, new designs planned for 2027 |
-| National Dental Hygiene Month | October | ADHA, `https://www.adha.org/ndhm` (200, redirects to the 2026 page "National Dental Hygiene Month \| October") |
+| National Dental Hygiene Month | October | ADHA, `https://www.adha.org/ndhm` (200; on 2026-12-04 it redirects to `https://www.adha.org/national-dental-hygiene-month-2026/`, title "National Dental Hygiene Month 2026 - ADHA") |
 | Back to school: sports mouthguards | the profile's `back_to_school` date | your school district calendar; mouthguard advice from ADA MouthHealthy |
 | Halloween | October 31 (post a week before) | fixed date |
 

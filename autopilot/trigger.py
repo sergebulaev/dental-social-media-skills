@@ -162,7 +162,8 @@ def countdown(profile: dict, today: dt.date, fixtures: Path | None = None, holid
     fired_on = deadline - dt.timedelta(days=offset)
     if not all_offsets and (today - fired_on).days > GRACE_DAYS:
         return []
-    fed, notes = _holiday_dates(fixtures, {today.year, deadline.year}, holidays_file)
+    # next year's list too: New Year's Day on a Saturday is observed on Friday Dec 31 (2027 -> 2028)
+    fed, notes = _holiday_dates(fixtures, {today.year, deadline.year, deadline.year + 1}, holidays_file)
     closed = fed | set(_list(profile.get("closed_dates"), []))
     open_left = _count_open_days(today, deadline, _open_weekdays(profile), closed)
     calendar_year = deadline.month == 12 and deadline.day == 31

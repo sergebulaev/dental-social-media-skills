@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-19",
+  "checked": "2026-12-04",
   "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text; (?-i:...) marks the few places where a capital letter matters (a person's name).",
   "rules": [
     {
@@ -23,7 +23,7 @@
       ],
       "message": "Using a patient's name, handle, face, story or treatment in a post is a use of PHI for marketing and needs a signed HIPAA authorization. Look the person up in consent.md (yes, not expired, this network in scope). No entry: remove the person. With a valid entry, end the post with 'Shared with their written permission.' and the check passes.",
       "source": "HIPAA Privacy Rule, 45 CFR 164.508(a)(3) (marketing) and 164.508(c) (valid authorization)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "HIPAA-TESTIMONIAL",
@@ -43,7 +43,7 @@
       ],
       "message": "A review is a patient telling the world they are a patient; reposting it as marketing still needs the reviewer's HIPAA authorization (consent.md) and the review must be quoted word for word. With a valid entry, end the post with 'Shared with their written permission.'",
       "source": "45 CFR 164.508(a)(3); FTC Rule on Consumer Reviews and Testimonials, 16 CFR 465",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "REVIEW-REPLY-PHI",
@@ -55,7 +55,7 @@
       ],
       "message": "A public reply may not confirm that the reviewer is or was a patient, or mention a visit, appointment, treatment, procedure, bill, insurance or records, even if the reviewer described them. Thank, say you take feedback seriously, and invite them to call the office.",
       "source": "45 CFR 164.502(a); HHS OCR resolution agreements with Elite Dental Associates (Oct 2019, $10,000) and New Vision Dental (Dec 2022, $23,000)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "REVIEW-REPLY-CARE",
@@ -79,7 +79,7 @@
       ],
       "message": "A public reply to a review says nothing about care, a visit, the dentist, the wait, money or the reviewer's name, even when the review does and even when it is kind. Thank, say you take feedback seriously, move it offline to review_reply_contact.",
       "source": "45 CFR 164.502(a); HHS OCR resolution agreements with Elite Dental Associates (Oct 2019, $10,000) and New Vision Dental (Dec 2022, $23,000)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "BEFORE-AFTER",
@@ -98,7 +98,7 @@
       ],
       "message": "A before and after shows a patient's mouth and result: it needs a consent.md entry covering this network, the authorization line, and a line that results vary. Show only what the authorization covers; no retouching.",
       "source": "45 CFR 164.508(a)(3); ADA Code 5.F.2(c) (unjustified expectations about results); FTC Endorsement Guides, 16 CFR 255.2",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CLAIM-PAINLESS",
@@ -109,7 +109,7 @@
       ],
       "message": "Nobody can promise how a procedure will feel to every person. Describe what you do instead: comfort options, numbing, taking breaks, sedation if you offer it.",
       "source": "ADA Code 5.F and Advisory Opinion 5.F.2(c); FTC Act section 5 (health claims need competent and reliable scientific evidence)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CLAIM-GUARANTEE",
@@ -121,7 +121,7 @@
       ],
       "message": "A clinical result cannot be guaranteed, and a guarantee creates an unjustified expectation. Say what you do and what people can generally expect.",
       "source": "ADA Code 5.F.2(c); ADA Advisory Opinion 5.F.7 (2025, social media)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CLAIM-PERMANENT",
@@ -133,7 +133,7 @@
       ],
       "message": "Fillings, crowns, veneers and implants need care and can fail or need replacing. Say how long they commonly last only with a source, or describe the care that helps them last. ('Permanent teeth' as the anatomy term is fine.)",
       "source": "ADA Code 5.F.2(a),(c); FTC Act section 5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CLAIM-SUPERIOR",
@@ -151,7 +151,7 @@
       ],
       "message": "An objective claim that your care is better than other dentists' needs substantiation the post shows; a subjective one can still mislead. Use a specific fact from facts.md instead.",
       "source": "ADA Code 5.F.2(d) and 5.F.7 (2025)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "SPECIALIST-CLAIM",
@@ -165,9 +165,9 @@
         "\\bimplantologists?\\b",
         "\\b(expert|experts|authority) (in|on) (implants?|cosmetic|veneers|aligners|invisalign|root canals?|braces|smile makeovers)\\b"
       ],
-      "message": "Only a dentist who completed the education for one of the 12 recognized specialties may announce as a specialist, as 'specialist in <specialty>'. A general dentist (practice_type: general) must not say or imply it ('specialist', 'cosmetic dentist', 'implant expert', 'implantologist'): the writer rewrites it to 'we offer ...' and adds the provider statement.",
+      "message": "Only a dentist who completed the education for one of the 12 recognized specialties (or a specialty their state recognizes) may announce as a specialist, and should say 'specialist in <specialty>'. A general dentist (practice_type: general) must not say or imply it ('specialist', 'cosmetic dentist', 'implant expert', 'implantologist'): the writer rewrites it to 'we offer ...' and adds the provider statement.",
       "source": "ADA Code 5.H and 5.I; National Commission on Recognition of Dental Specialties and Certifying Boards (12 specialties, checked 2026-11-19); state dental board rules (vary)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "SPECIALTY-NOT-RECOGNIZED",
@@ -177,9 +177,9 @@
         "\\b(cosmetic|aesthetic|implant|implants|sedation|invisalign|aligner|veneer|smile|tmj|holistic|biological|laser|sleep|family|emergency|restorative|general) (dental )?(dentistry )?speciali(st|sts)\\b",
         "\\bspeciali(st|sts|zing|zes|ze) in (cosmetic|aesthetic|implants?|implant dentistry|sedation|invisalign|aligners|veneers|smile makeovers|tmj|holistic|biological|laser|sleep|family|emergency|restorative) ?(dentistry)?\\b"
       ],
-      "message": "Cosmetic, implant, sedation, holistic and similar areas are not recognized dental specialties; nobody may announce as a specialist in them. Say 'we offer implants' and, for a general dentist, the provider statement.",
+      "message": "Cosmetic, implant, sedation, holistic and similar areas are not dental specialties recognized by the National Commission; under the ADA Code nobody may announce as a specialist in them unless their state recognizes the area as a specialty (ADA 5.H). Say 'we offer implants' and, for a general dentist, the provider statement.",
       "source": "ADA Code 5.H, 5.H.2, 5.I.1; NCRDSCB recognized specialties list",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "GENERAL-DENTIST-SERVICES",
@@ -200,7 +200,7 @@
       "append": "{provider_statement}",
       "message": "When a practice announces services, a general dentist states that a general dentist provides them, so nobody reads a specialist into it. The profile's provider_statement is appended (e.g. 'Dr. Maya Sample, DDS, is a general dentist.').",
       "source": "ADA Code 5.I (general practitioner announcement of services)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "UNSUBSTANTIATED-HEALTH",
@@ -212,8 +212,8 @@
         "\\bregrow (your )?(teeth|enamel|gums)\\b"
       ],
       "message": "Claims that a dental service removes toxins from the body, cures disease or regrows tissue need scientific evidence the post can point to; holistic and 'toxic removal' claims are named in the ADA's 2025 social media opinion.",
-      "source": "ADA Advisory Opinion 5.F.7 (2025); FTC Act section 5 and FTC Health Products Compliance Guidance (2022)",
-      "checked": "2026-11-19"
+      "source": "ADA Advisory Opinions 5.F.7 (2025), 5.A.1 (amalgam removal to remove toxic substances) and 5.A.2 (unsubstantiated representations); FTC Act section 5 and FTC Health Products Compliance Guidance (2022)",
+      "checked": "2026-12-04"
     },
     {
       "id": "FLUORIDE-CLAIM",
@@ -230,7 +230,7 @@
       ],
       "message": "The ADA's 2025 social media opinion names public statements about fluoride's safety and efficacy without studies behind them. Attribute the statement to its source (ADA, CDC) and link it.",
       "source": "ADA Advisory Opinion 5.F.7 (2025)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "FEE-SPLIT-INFLUENCER",
@@ -243,7 +243,7 @@
       ],
       "message": "Paying an influencer, or a current or past patient, a set amount or a percentage of fees from the patients they bring is fee splitting under the ADA Code (2025), and per-patient referral rewards can break state anti-kickback rules. Pay a flat fee for the promotion, disclose it (#ad), and check your state board.",
       "source": "ADA Code 4.E and Advisory Opinion 4.E.1 (2025 edition); FTC Endorsement Guides, 16 CFR 255.5; state rules (not verified one by one)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "OFFER-CONDITIONS",
@@ -261,7 +261,7 @@
       ],
       "message": "A price or a free service says who qualifies (new patients, without insurance), what is included and what is not. Several state boards set further rules for fee ads (not verified one by one).",
       "source": "ADA Code 5.F.2(b) (omitting a material fact); FTC Act section 5; state dental board advertising rules",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "INSURANCE-WAIVER",
@@ -274,7 +274,7 @@
       ],
       "message": "Routinely waiving a patient's share while billing the plan the full fee can misstate the fee to the insurer (ADA Code 5.B) and break plan contracts or state law. Check with your plan contracts before posting.",
       "source": "ADA Code 5.B and Advisory Opinion 5.B.1 (waiver of copayment)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "BENEFITS-RESET-HEDGE",
@@ -295,7 +295,7 @@
       "append": "Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer.",
       "message": "Many dental plans run on the calendar year, not all. Say 'if your plan runs on the calendar year' and add the line that plans differ.",
       "source": "ADA MouthHealthy, 'Use Dental Insurance Before the End of the Year' (read 2026-11-19); FTC Act section 5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CHILD-PATIENT",
@@ -305,9 +305,9 @@
         "\\b(his|her|their|this little|our little|our youngest)\\s+(first (visit|cleaning|checkup|tooth|dental))\\b",
         "\\b(kiddo|little one|little patient|cavity[- ]free (kid|club))\\b[^.\\n]{0,40}(@|\\bphoto\\b|\\bpicture\\b|(?-i:[A-Z][a-z]+))"
       ],
-      "message": "A child's photo or story needs a parent or guardian's authorization in consent.md (the minor cannot sign), no full name, school or town, and the photo should not show the child's face if the authorization does not cover it.",
-      "source": "45 CFR 164.502(g) (personal representatives) and 164.508",
-      "checked": "2026-11-19"
+      "message": "A child's photo or story needs a parent or guardian's authorization in consent.md (the parent signs as the child's personal representative), no full name, school or town, and the photo should not show the child's face if the authorization does not cover it.",
+      "source": "45 CFR 164.502(g)(3) (parent as personal representative of an unemancipated minor) and 164.508",
+      "checked": "2026-12-04"
     }
   ]
 }
