@@ -115,8 +115,10 @@ pastes them on Google or Yelp.
    (`scripts/check_post.py` is in this bundle's root, two folders above this
    SKILL.md (`${CLAUDE_PLUGIN_ROOT}/scripts/check_post.py` in a plugin
    install); save the trigger's JSON as `countdown.json` and pass it as the
-   source). By hand, end every countdown post with this line, word for word,
-   unless it is already there:
+   source). Show the result every time, PASS included, as a line
+   `Compliance check: PASS | REVIEW | FAIL`, also when the owner asks to
+   skip the checks. By hand, end every countdown post with this line, word
+   for word, unless it is already there:
 
    ```
    Plans differ: some reset on another date, and a few carry part of the unused maximum forward. Check your plan document or ask your employer.
