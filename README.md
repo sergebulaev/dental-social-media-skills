@@ -129,10 +129,10 @@ npx skills add sergebulaev/dental-social-media-skills
 
 | Where | Status | Notes |
 |---|---|---|
-| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 7 cases × 2 runs, 14 of 14 passed on 2026-12-04) |
-| Any agent through `npx skills add` (Codex, Cursor, OpenClaw and others) | not yet checked | installs as one skill that routes to the three; behaviour tested only in Claude Code |
+| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 7 cases × 2 runs, 14 of 14 passed on 2026-12-04); `claude plugin marketplace add` + `install` from this public repo checked on 2026-12-08 |
+| Any agent through `npx skills add` (Codex, Cursor, OpenClaw and others) | install verified | installs as one skill that routes to the three (checked on the public repo 2026-12-08); behaviour tested only in Claude Code |
 | Claude Desktop and claude.ai | limited | the same plugin, not yet tested end to end. The countdown needs no network; the holiday list (date.nager.at) does, and without it open days ignore holidays |
-| Codex CLI as a plugin | not yet checked | behaviour tested only in Claude Code |
+| Codex CLI as a plugin | install verified | `codex plugin marketplace add` + `codex plugin add` install the three skills (Codex CLI 0.148, 2026-12-08); behaviour tested only in Claude Code |
 | Autopilot on GitHub Actions | limited | tested offline with saved feed data and a dry run; your copy's first run is the live test (run it once with `dry_run: true`) |
 
 ## What it needs
