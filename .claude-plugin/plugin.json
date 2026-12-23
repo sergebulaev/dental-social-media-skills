@@ -1,7 +1,7 @@
 {
   "name": "dental-social-media-skills",
   "description": "3 skills for dentists and dental practices in Claude and Codex: a monthly social media content calendar, a post writer with a HIPAA consent, ADA Code (no painless, guaranteed or specialist claims) and FTC check, and the Benefits Countdown that drafts year-end dental benefits posts, Children's Dental Health Month and Dental Hygiene Month posts, plus review replies that never confirm a patient. Business memory, drafts in Publora, a date-driven autopilot.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Serge Bulaev",
     "url": "https://github.com/sergebulaev"
