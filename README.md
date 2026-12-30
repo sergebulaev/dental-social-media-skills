@@ -177,22 +177,22 @@ profile (city, ZIPs, state, practice type, the dentist line, open days, the revi
 ideas, lessons, consent. Plain markdown. Keep it private.
 
 <!-- post-ideas:start (maintained upstream, regenerated from the bundle data) -->
-## Post ideas for December 2026
+## Post ideas for January 2027
 
 10 of this month's dental social media post ideas. Each is a starting line: the skill fills it with the month's data, writes it in your voice and checks it before it becomes a draft.
 
-**Dates and data in December:** Countdown every week (Dec 1, 8, 15, 22, 29); holiday closures (federal holidays from the holiday feed plus `closed_dates`); New Year's Eve hours.
+**Dates and data in January:** New plan year for calendar-year plans (say "if your plan runs on the calendar year"); New Year habits; Jan 1 office hours.
 
-- Countdown Dec 1 (d30), with the open days left: "We're open <open_days_left> more days before Dec 31." (trigger)
-- Countdown Dec 29 (d2): "Last days of the year: here's how to check what your plan still covers." (trigger)
-- Holiday closures in December, from the holiday list and your own closures. (holiday feed, profile)
-- "Why we chose dentistry": a team member's answer (with their yes).
-- Food drive or toothbrush drive in December.
-- December: Medicare open enrollment ends Dec 7: if you're switching plans, ask how dental is covered.
-- December: stocking stuffers for teeth: a new toothbrush, floss picks, a travel case.
-- December: winter sports start: mouthguards for hockey, skiing and snowboarding.
-- December: holiday cookie season: sweets with meals, water after, brush before bed.
-- December: closed on Christmas Eve or New Year's Eve? Post the exact dates once, early in the month. (`closed_dates`)
+- January: "If your plan runs on the calendar year, your new year of benefits just started."
+- "Turning 26 and leaving a parent's plan? Ask your insurer when coverage ends."
+- How to keep a mouthguard clean: rinse, case, replace.
+- "Losing the first tooth: what's normal and when to call."
+- "Brushing with a toddler who won't open up: four tricks parents use."
+- "How much toothpaste for a small child? The ADA's answer." (ADA MouthHealthy, quote it)
+- End of year: thank the community, holiday hours, see you in January.
+- January: "If your plan runs on the calendar year, the first checkup of the new plan year is a good one to book early."
+- January: Martin Luther King Jr. Day hours, and how to reach us that Monday. (holiday feed)
+- January: cold air and sensitive teeth: what it can mean and when to mention it at a checkup.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->
