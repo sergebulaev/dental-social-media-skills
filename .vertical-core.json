@@ -1,12 +1,12 @@
 {
- "core_commit": "467715c",
+ "core_commit": "4aef1f3",
  "vertical": "dental",
  "note": "Shared and generated files, maintained upstream by the maintainer, with their hashes. To change one, open an issue or a pull request here (CONTRIBUTING.md).",
  "files": {
   ".agents/plugins/marketplace.json": "46b1556e5cbefa3ec3c585f9f480f1a0ae281cdec7096d1c87af8fd5e5a6a218",
-  ".claude-plugin/marketplace.json": "071ae5dd3686428ecc6b7fa90cd9de07ee5a3781760ed94266f84e32f81c1d2f",
-  ".claude-plugin/plugin.json": "8930344216c3ef804826cd5903cd4473728a8de730bea660999a12f16c287574",
-  ".codex-plugin/plugin.json": "7edf7529fd8511ea74fc66213bee06f7ba64d4eeed76930de3ce7d174040c343",
+  ".claude-plugin/marketplace.json": "c52fb94d0b2c48520a6df1744f24042f67127bc6b8f0d291359647be4d298be5",
+  ".claude-plugin/plugin.json": "c80236f1e7f463cd4193b6cd6ce293b75e12a07994195c68703e78255019bb3e",
+  ".codex-plugin/plugin.json": "e638638693815d6b67a5d95e8b03b20393578c8506a415a7c68c76ebaf77baa8",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",
   ".env.example": "1b354f5736281842503a987f3060e8d6181103c00772ececfa8f4d690acbd20b",
   ".github/ISSUE_TEMPLATE/config.yml": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
@@ -37,12 +37,12 @@
   "lib/feeds/holidays.py": "d00334186111d1ae47e06a1076275e683baf6ba112b265e070df1fd99d7a89a1",
   "lib/feeds/myhealthfinder.py": "c966760647131007dda32c6477cd87f583262f769895523ab28db20914810937",
   "lib/feeds/rss.py": "fee20190f061d47caa597f48913d40ce18a8de6e66f46c8cf43020797fabbfac",
-  "lib/memory.py": "3d0b96a0451fdf1dc75264f71f251c7bdc972436335bb3ea5fed330453ca1544",
+  "lib/memory.py": "fa9ca98b8d622d66388de1d84e2695766a76cfead3b772965c06cab3dcc7c62a",
   "lib/pixfaro.py": "0201faf09b988f160c4f7d7eaec64cba57162cef1e62add4036f5a17f633012c",
   "lib/platforms.py": "d8d78db29a82ca122a3f50e5212793af2cb988798494b920e1c5ecb47913f83a",
-  "lib/provenance.py": "8a49b93d47501520d407d9b4e0c2cb5b4488901a41a2ce4cd98d125e1cc98fb8",
+  "lib/provenance.py": "c99aaa1c72177c99923eddc4850fef5449a09d9b8c7b88eaeeee6e004a4ec360",
   "lib/publora.py": "e683e053221a4bd33b3c42c8b507362638320287cab0e97e7739ab0c7320b38b",
-  "lib/rules_common.json": "a3b4119a6ec6a64421b2f10179a3bf05e495257e7f6e42763fa3fa86b0e8622d",
+  "lib/rules_common.json": "198dfea41c98870cbd047858494a55f1df5e8bfa46ff32d921ac4fa1207a9550",
   "lib/style.py": "ad4e972617677fbb9f8b9bc580331f0473098054c584f4f635932797a8608d3b",
   "lib/utm.py": "42f35105a7744588ed27495169661fadba6d04be26eac3f47e9cbc68b91bfac3",
   "lib/vertical.json": "80252c2019312814ef2d285e32bc5d007e1cb4e46b0862b3069295000935a5a4",
@@ -71,6 +71,6 @@
   "scripts/sync_codex_marketplace.py": "c60dd6d1b33253637aab600e5196966762ba447cc09c804ea049f4a5bec64b0d",
   "tests/fixtures/feeds/holidays-2026-us.json": "c47d3041a8ab0f5dc116e73b53acd400a624b6d91622bc178a8826f42ec45b28",
   "tests/fixtures/feeds/myhealthfinder-teeth.json": "7e8c726578174492f265a5ce747981d1426e2d19e108b2e8a1e7d3e78be49dc0",
-  "tests/test_core.py": "8c20ab4f49d682d1fa9ced388e77cf1a19b5e1fa76b7c5f031db6eb911befb91"
+  "tests/test_core.py": "e8cb6b8950ed6cc219629a9a27f410d30387f140e96292f2e386732658dbca5f"
  }
 }
